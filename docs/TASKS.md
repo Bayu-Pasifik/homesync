@@ -59,7 +59,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Texture dikompres (WebP/KTX2), total GLB di bawah 8 MB
 - [ ] Uji scroll lock dan pin di Android dan iOS Safari
 - [x] Fallback tanpa WebGL (galeri 2D bergulir)
-- [ ] Hormati `prefers-reduced-motion`
+- [x] Hormati `prefers-reduced-motion`
 - [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
 - [ ] Review kecerahan dan kepadatan di HP dengan kecerahan layar rendah
 
@@ -126,3 +126,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 6] Di HP pixel ratio maks 1,5, partikel 15, tanpa bayangan real-time. Diuji di emulasi 390x844 (bukan perangkat fisik); semua target sentuh minimal 44 px.
 - [Fase 6] Semua texture WebP 256-1024 px, total GLB 4,80 MB (batas 8 MB).
 - [Fase 6] Galeri 2D bergulir (gambar render, metrik, paket, CTA) saat WebGL2 tidak ada atau model gagal dimuat; bisa dilihat lewat ?2d. Kedua kasus diuji di browser.
+- [Fase 6] Reduced motion: kamera diam per bagian dengan fade, pintu terbuka seketika, partikel/loop/animasi CSS mati, smooth scroll mati. Diuji di emulasi browser.

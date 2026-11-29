@@ -1,0 +1,14 @@
+.cut-fade {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  /* Essential for the cut, so it stays even though motion is reduced. */
+  transition: opacity 0.26s ease !important;
+}
+
+.cut-fade.is-veiled {
+  opacity: 1;
+}
