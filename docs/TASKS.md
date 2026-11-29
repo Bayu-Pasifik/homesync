@@ -26,7 +26,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 2 — Setup proyek
 - [x] Inisialisasi Vite + React + TypeScript
-- [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
+- [x] Pasang three, @react-three/fiber, drei, gsap, lenis
 - [ ] Buat `tokens.css` dari `STYLE.md`
 - [ ] Buat `home.json` + tipe TypeScript sesuai PRD
 - [ ] Konfigurasi Draco/KTX2 loader, tampilkan `room.glb` dengan HDRI
@@ -100,3 +100,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 1] Perintah, prompt, dan catatan teknis Blender di docs/BLENDER_PROMPTS.md. Fase 1 selesai.
 - [Fase 1b] Tiga lapisan terisi (tanaman, buku, vas, lukisan buatan sendiri, jam, sideboard, gantungan mantel, lampu gantung); 106.954 segitiga, GLB 4,74 MB.
 - [Fase 2] Vite 8 + React 19 + TypeScript strict, ESLint dan Prettier; npm run build lolos.
+- [Fase 2] three, @react-three/fiber, drei, gsap, lenis terpasang (hanya yang diimpor masuk bundle).
