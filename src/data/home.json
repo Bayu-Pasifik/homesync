@@ -1,0 +1,189 @@
+{
+  "site": {
+    "brand": "HomeSync",
+    "tagline": "Rumah yang mengerti kamu",
+    "description": "Jasa instalasi smart home: lampu, keamanan, suhu, dan kebersihan rumah dalam satu kendali.",
+    "whatsapp": "62812xxxxxxx",
+    "whatsappMessage": "Halo, saya tertarik dengan paket {package} smart home untuk rumah [tipe/ukuran]. Bisa minta penawaran?",
+    "contactNote": "Nomor dan harga masih contoh."
+  },
+  "ui": {
+    "loading": "Menyiapkan rumahmu...",
+    "scrollHint": "Scroll untuk membuka",
+    "openButton": "Buka",
+    "simulationLabel": "Data simulasi",
+    "liveLabel": "Live",
+    "railLabel": "Lompat ke bagian",
+    "ctaButton": "Konsultasi via WhatsApp",
+    "backToTop": "Ulangi tur",
+    "fallbackNotice": "Perangkatmu belum mendukung tampilan 3D. Berikut tur versi ringan."
+  },
+  "intro": {
+    "range": [0, 0.08],
+    "eyebrow": "Smart home terpasang rapi",
+    "title": "Rumah yang mengerti kamu",
+    "text": "Gulir untuk berkeliling. Tiap perangkat menunjukkan apa yang berubah di rumahmu."
+  },
+  "devices": [
+    {
+      "id": "lamp",
+      "node": "dev_lamp_01",
+      "clip": "lamp_on_01",
+      "range": [0.08, 0.18],
+      "eyebrow": "Pencahayaan",
+      "title": "Lampu yang paham suasana",
+      "text": "Atur jadwal, redupkan, atau ganti suasana cukup dari ponsel.",
+      "features": ["Jadwal otomatis", "Dimmer halus", "Adegan sekali ketuk"],
+      "metrics": [
+        { "key": "lampBrightness", "label": "Terang", "unit": "%" },
+        { "key": "lampWatt", "label": "Daya", "unit": "W" }
+      ],
+      "fact": "Satu adegan bisa mengatur banyak lampu sekaligus.",
+      "verified": false
+    },
+    {
+      "id": "motion",
+      "node": "dev_sensor_motion",
+      "clip": null,
+      "range": [0.18, 0.28],
+      "eyebrow": "Sensor gerak",
+      "title": "Lampu menyala sendiri",
+      "text": "Sensor mengenali gerakan, menyalakan lampu, lalu mematikannya saat ruangan kosong.",
+      "features": ["Lampu otomatis", "Hemat energi", "Peringatan malam hari"],
+      "metrics": [
+        { "key": "motionStatus", "label": "Sensor" },
+        { "key": "motionCount", "label": "Gerakan hari ini" }
+      ],
+      "fact": "Lampu yang mati sendiri berarti tidak ada listrik terbuang.",
+      "verified": false
+    },
+    {
+      "id": "thermostat",
+      "node": "dev_thermostat",
+      "clip": "thermostat_dial",
+      "range": [0.28, 0.38],
+      "eyebrow": "AC dan termostat",
+      "title": "Sejuk sebelum sampai",
+      "text": "Nyalakan AC dari jalan dan pulang ke ruangan dengan suhu yang pas.",
+      "features": ["Suhu target", "Jadwal harian", "Kendali jarak jauh"],
+      "metrics": [
+        { "key": "temperature", "label": "Suhu ruang", "unit": "°C" },
+        { "key": "targetTemperature", "label": "Target", "unit": "°C" }
+      ],
+      "fact": "Jadwal suhu menjaga AC tidak bekerja saat rumah kosong.",
+      "verified": false
+    },
+    {
+      "id": "cctv",
+      "node": "dev_cctv_01",
+      "clip": "cctv_pan_loop",
+      "range": [0.38, 0.48],
+      "eyebrow": "Keamanan",
+      "title": "Pantau dari ponsel",
+      "text": "Lihat kondisi rumah kapan saja dan terima notifikasi saat ada gerakan.",
+      "features": ["Siaran langsung", "Rekaman", "Notifikasi gerakan"],
+      "metrics": [
+        { "key": "cameraStatus", "label": "Kamera" },
+        { "key": "lastEvent", "label": "Kejadian terakhir" }
+      ],
+      "fact": "Notifikasi hanya berguna bila datang tepat waktu.",
+      "verified": false
+    },
+    {
+      "id": "lock",
+      "node": "dev_lock_01",
+      "clip": "lock_unlock",
+      "range": [0.48, 0.58],
+      "eyebrow": "Smart lock",
+      "title": "Aman tanpa kunci",
+      "text": "Buka pintu dengan kode atau ponsel, lengkap dengan catatan siapa yang masuk.",
+      "features": ["Kode akses", "Buka dari ponsel", "Catatan masuk"],
+      "metrics": [
+        { "key": "lockStatus", "label": "Status" },
+        { "key": "lockBattery", "label": "Baterai", "unit": "%" }
+      ],
+      "fact": "Kode tamu bisa dihapus kapan saja.",
+      "verified": false
+    },
+    {
+      "id": "speaker",
+      "node": "dev_speaker",
+      "clip": "speaker_pulse_loop",
+      "range": [0.58, 0.68],
+      "eyebrow": "Hiburan",
+      "title": "Suara di tiap ruang",
+      "text": "Putar musik di banyak ruangan dan dengarkan pengingat penting.",
+      "features": ["Multi-room", "Pengingat suara", "Kendali volume"],
+      "metrics": [
+        { "key": "speakerStatus", "label": "Status" },
+        { "key": "speakerVolume", "label": "Volume", "unit": "%" }
+      ],
+      "fact": "Pengingat suara membantu saat tangan sedang sibuk.",
+      "verified": false
+    },
+    {
+      "id": "vacuum",
+      "node": "dev_vacuum",
+      "clip": "vacuum_loop",
+      "range": [0.68, 0.78],
+      "eyebrow": "Kebersihan",
+      "title": "Lantai bersih otomatis",
+      "text": "Robot penyedot bekerja sesuai jadwal dan mengingat denah ruanganmu.",
+      "features": ["Jadwal bersih", "Peta ruangan", "Kembali mengisi daya"],
+      "metrics": [
+        { "key": "vacuumStatus", "label": "Status" },
+        { "key": "vacuumBattery", "label": "Baterai", "unit": "%" }
+      ],
+      "fact": "Jadwalkan saat rumah kosong agar tidak mengganggu.",
+      "verified": false
+    }
+  ],
+  "energy": {
+    "range": [0.78, 0.86],
+    "eyebrow": "Dashboard",
+    "title": "Semua terlihat jelas",
+    "text": "Konsumsi listrik, suhu, dan status perangkat dalam satu layar.",
+    "metrics": [
+      { "key": "watt", "label": "Daya terpakai", "unit": "W" },
+      { "key": "temperature", "label": "Suhu ruang", "unit": "°C" },
+      { "key": "devicesOnline", "label": "Perangkat online" },
+      { "key": "lockStatus", "label": "Pintu" }
+    ]
+  },
+  "summary": {
+    "range": [0.86, 0.94],
+    "eyebrow": "Ringkasan",
+    "title": "Pilih paketmu",
+    "text": "Mulai dari yang paling dibutuhkan, tambah kapan saja."
+  },
+  "cta": {
+    "range": [0.94, 1],
+    "eyebrow": "Konsultasi",
+    "title": "Wujudkan rumah pintar",
+    "text": "Ceritakan rumahmu, kami bantu susun perangkat yang pas."
+  },
+  "packages": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "price": "mulai Rp ...",
+      "text": "Untuk memulai: cahaya dan keamanan pintu.",
+      "devices": ["lamp", "motion", "lock"]
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "price": "mulai Rp ...",
+      "text": "Tambah kenyamanan suhu dan pantauan kamera.",
+      "devices": ["lamp", "motion", "lock", "thermostat", "cctv"]
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "price": "mulai Rp ...",
+      "text": "Semua perangkat dalam satu kendali.",
+      "devices": ["lamp", "motion", "lock", "thermostat", "cctv", "speaker", "vacuum"]
+    }
+  ],
+  "credits": []
+}
