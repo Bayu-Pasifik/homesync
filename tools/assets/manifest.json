@@ -3,7 +3,6 @@
   "textures": {
     "wood_floor": ["Diffuse", "nor_gl", "Rough"],
     "white_plaster_02": ["Diffuse", "nor_gl", "Rough"],
-    "wool_boucle": ["Diffuse", "nor_gl", "Rough"],
     "rough_linen": ["Diffuse", "nor_gl", "Rough"],
     "oak_veneer_01": ["Diffuse", "nor_gl", "Rough"]
   },
@@ -22,7 +21,6 @@
     "ceramic_vase_02",
     "ceramic_vase_03",
     "ceramic_vase_04",
-    "throw_pillows_01",
     "wall_clock",
     "hanging_picture_frame_01",
     "hanging_picture_frame_02",

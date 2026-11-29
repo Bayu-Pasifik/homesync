@@ -11,7 +11,6 @@ Lisensi Poly Haven diperiksa 2026-11-29: semua aset CC0, bebas dipakai komersial
 | `lebombo` | HDRI 1k | https://polyhaven.com/a/lebombo | CC0 | Tidak | Pencahayaan (`public/hdri/`, diperkecil ke 512 px) | Dicek |
 | `wood_floor` | Texture PBR 1K | https://polyhaven.com/a/wood_floor | CC0 | Tidak | Lantai | Dicek |
 | `white_plaster_02` | Texture PBR 1K | https://polyhaven.com/a/white_plaster_02 | CC0 | Tidak | Dinding, plafon | Dicek |
-| `wool_boucle` | Texture PBR 1K | https://polyhaven.com/a/wool_boucle | CC0 | Tidak | Sofa, karpet | Dicek |
 | `rough_linen` | Texture PBR 1K | https://polyhaven.com/a/rough_linen | CC0 | Tidak | Tirai, bantal | Dicek |
 | `oak_veneer_01` | Texture PBR 1K | https://polyhaven.com/a/oak_veneer_01 | CC0 | Tidak | Pintu, perabot | Dicek |
 | `modern_arm_chair_01` | Model | https://polyhaven.com/a/modern_arm_chair_01 | CC0 | Tidak | Ruang tamu | Dicek |
@@ -28,7 +27,6 @@ Lisensi Poly Haven diperiksa 2026-11-29: semua aset CC0, bebas dipakai komersial
 | `ceramic_vase_02` | Model | https://polyhaven.com/a/ceramic_vase_02 | CC0 | Tidak | Ruang tamu | Dicek |
 | `ceramic_vase_03` | Model | https://polyhaven.com/a/ceramic_vase_03 | CC0 | Tidak | Ruang tamu | Dicek |
 | `ceramic_vase_04` | Model | https://polyhaven.com/a/ceramic_vase_04 | CC0 | Tidak | Ruang tamu | Dicek |
-| `throw_pillows_01` | Model | https://polyhaven.com/a/throw_pillows_01 | CC0 | Tidak | Ruang tamu | Dicek |
 | `wall_clock` | Model | https://polyhaven.com/a/wall_clock | CC0 | Tidak | Ruang tamu | Dicek |
 | `hanging_picture_frame_01` | Model | https://polyhaven.com/a/hanging_picture_frame_01 | CC0 | Tidak | Ruang tamu | Dicek |
 | `hanging_picture_frame_02` | Model | https://polyhaven.com/a/hanging_picture_frame_02 | CC0 | Tidak | Ruang tamu | Dicek |
@@ -38,7 +36,7 @@ Lisensi Poly Haven diperiksa 2026-11-29: semua aset CC0, bebas dipakai komersial
 | `modern_ceiling_lamp_01` | Model | https://polyhaven.com/a/modern_ceiling_lamp_01 | CC0 | Tidak | Ruang tamu | Dicek |
 | `classic_laptop` | Model | https://polyhaven.com/a/classic_laptop | CC0 | Tidak | Ruang tamu | Dicek |
 
-Model yang dibuat sendiri (ruangan, sofa, pintu, perangkat) dibangkitkan oleh skrip di `tools/blender/`.
+Dibuat sendiri (tidak perlu lisensi luar): ruangan, sofa, pintu, semua perangkat, lukisan, pemandangan jendela (dibangkitkan skrip di `tools/blender/`), gambar loader, galeri, `og.jpg`, dan `favicon.svg`.
 
 ## Aturan
 - Pastikan tombol **Download** tersedia dan lisensi mengizinkan pemakaian komersial bila situs dijual.
@@ -48,4 +46,4 @@ Model yang dibuat sendiri (ruangan, sofa, pintu, perangkat) dibangkitkan oleh sk
 - Font dari Google Fonts dicatat juga (lisensinya biasanya terbuka, tetap dicek).
 
 ## Daftar kredit (diisi seiring pengerjaan)
-- Tidak ada kredit wajib. Ucapan terima kasih opsional: Poly Haven (polyhaven.com).
+- Tidak ada kredit tampil yang wajib. Catatan lisensi pustaka (MIT, Apache, dan lainnya) ikut dalam build sebagai `licenses.txt`. Ucapan terima kasih opsional: Poly Haven (polyhaven.com).
