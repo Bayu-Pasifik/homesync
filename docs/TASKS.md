@@ -35,7 +35,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Loader smart lock dengan `useProgress` (ring progress, LED, min 1,2 detik)
 - [x] Transisi loader ke scene (match cut)
 - [x] State machine: loading -> ready -> opening -> exploring -> summary
-- [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
+- [x] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
 - [ ] Mainkan `lock_unlock` + `door_open`, kamera masuk, buka kunci scroll
 
 ## Fase 4 — Perangkat dan scroll
@@ -108,3 +108,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 3] Loader smart lock (render model asli) + ring progress dari useProgress, LED berkedip lalu solid, minimal 1,2 detik; diperiksa di browser.
 - [Fase 3] Match cut: kamera mulai di close-up kunci lalu mundur ke teras saat loader membesar dan memudar (src/data/camera.json, CameraRig).
 - [Fase 3] Mesin keadaan loading, ready, opening, exploring, summary dengan transisi dijaga di src/state/experience.ts.
+- [Fase 3] Scroll terkunci (Lenis stop) sampai scroll/ketuk/tombol "Buka"; teks petunjuk dari home.json. Diuji: scroll tetap 0 dan fase berpindah ke opening.

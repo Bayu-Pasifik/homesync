@@ -58,3 +58,32 @@ button {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--touch);
+  min-height: var(--button-height);
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--accent-strong);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button--ghost {
+  border-color: var(--accent-strong);
+  background: transparent;
+  color: var(--accent-strong);
+}

@@ -1,0 +1,65 @@
+.scroll-hint {
+  position: fixed;
+  z-index: 20;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--pad-x));
+  padding: 18px 28px;
+  border-radius: var(--radius-card);
+  background: var(--paper-glass);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  transform: translateX(-50%);
+  animation: hint-in 0.7s var(--ease-pop) 0.5s both;
+}
+
+.scroll-hint__icon {
+  width: 24px;
+  height: 40px;
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: hint-nudge 1.8s ease-in-out infinite;
+}
+
+.scroll-hint__text {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: hint-blink 2.4s ease-in-out infinite;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+
+@keyframes hint-nudge {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes hint-blink {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint,
+  .scroll-hint__icon,
+  .scroll-hint__text {
+    animation: none;
+  }
+}
