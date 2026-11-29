@@ -135,3 +135,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 7] base './' aktif; aset dimuat dengan path relatif.
 - [Fase 7] public/.htaccess (brotli/gzip, cache, MIME .glb) ikut ke dist/. Belum diuji di server Apache.
 - [Fase 7] README: cara ganti konten, model, sumber data, dan deploy.
+- [Status] Belum dicentang: uji di HP fisik (Fase 1b, 6: scroll lock/pin Android+iOS, kecerahan), Lighthouse Performance (43, target 70), teks/harga/kontak asli, upload dan uji di domain. Backlog opsional belum dikerjakan.
