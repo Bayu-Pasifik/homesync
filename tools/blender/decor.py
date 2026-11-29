@@ -1,7 +1,7 @@
 """Decoration that fills the foreground, middle and background layers."""
 from art import hang, light_screen
 from assets import place
-from lib import HALF_D, HALF_W, HEIGHT, cylinder, flat, pbr
+from lib import HALF_D, HALF_W, HEIGHT, box, cylinder, flat, pbr
 from props import book_row, book_stack, coat_stand, mug, remote
 
 SHELF_X, SHELF_Y = 2.2, HALF_D - 0.22
@@ -72,12 +72,29 @@ def _entry_side(oak):
     place("potted_plant_02", "decor_plant_corner", (3.0, -2.5, 0), turn=110, size=1.15, tris=5000)
 
 
+def _hallway(oak):
+    """Art, a key shelf and a plant beside the front door."""
+    wall = -HALF_D
+    _frame("hanging_picture_frame_01", "decor_art_hall", (-0.12, wall + 0.025, 1.38), 7, turn=180,
+           size=0.78)
+    box("furn_key_shelf", (0.5, 0.18, 0.045), (-0.14, wall + 0.09, 1.08), oak, bevel=0.012)
+    place("potted_plant_04", "decor_pot_hall", (-0.3, wall + 0.1, 1.1), turn=40, tris=1200)
+    _vase(2, (0.0, wall + 0.1, 1.1), size=0.2)
+    stool = pbr("pouf_linen", "rough_linen", tone="#C98F5E", size=512, normal=0.8)
+    box("furn_entry_bench", (0.55, 0.32, 0.12), (-0.14, wall + 0.22, 0.42), stool, bevel=0.05,
+        segments=3)
+    for dx in (-0.22, 0.22):
+        box(f"furn_entry_bench_leg_{dx}", (0.04, 0.26, 0.37), (-0.14 + dx, wall + 0.22, 0.185), oak,
+            bevel=0.01)
+
+
 def build():
     oak = pbr("oak", "oak_veneer_01", tone="#CDA57A", contrast=0.9, size=512, normal=0.4)
     _shelves()
     _coffee_table()
     _walls()
     _entry_side(oak)
+    _hallway(oak)
     place("modern_ceiling_lamp_01", "decor_ceiling_lamp", (-1.45, 0.35, HEIGHT - 0.7), size=0.7,
           tris=2000)
     # Foreground layer near the sofa and the window.

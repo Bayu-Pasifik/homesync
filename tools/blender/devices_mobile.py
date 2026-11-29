@@ -74,9 +74,9 @@ def _vacuum(white, metal, lens):
                     for point in curve.keyframe_points:
                         point.interpolation = "LINEAR"
     robot.location, robot.rotation_euler = positions[0], turns[0]
-    dock = [box("vd_base", (0.2, 0.1, 0.02), (0.18, -HALF_D + 0.07, 0.01), white, D, bevel=0.008),
-            box("vd_back", (0.2, 0.035, 0.11), (0.18, -HALF_D + 0.035, 0.055), white, D, bevel=0.014)]
-    part(dock, "dev_vacuum_dock", (0.18, -HALF_D, 0))
+    dock = [box("vd_base", (0.2, 0.1, 0.02), (0.4, -HALF_D + 0.07, 0.01), white, D, bevel=0.008),
+            box("vd_back", (0.2, 0.035, 0.11), (0.4, -HALF_D + 0.035, 0.055), white, D, bevel=0.014)]
+    part(dock, "dev_vacuum_dock", (0.4, -HALF_D, 0))
 
 
 def _curtains():

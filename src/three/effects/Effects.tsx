@@ -67,7 +67,7 @@ export function Effects() {
           <Particles
             count={budget.dust}
             color={colors.dust}
-            size={0.035}
+            size={0.028}
             place={dust}
             strength={daylight}
             glow

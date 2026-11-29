@@ -21,7 +21,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 1b — Kepadatan dan cahaya
 - [x] Isi tiga lapisan kedalaman (depan, tengah, belakang) sesuai `STYLE.md` 7b
 - [x] Atur cahaya jendela, HDRI, exposure, tone mapping
-- [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang dan terisi
+- [x] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang dan terisi
 - [ ] Cek ukuran dan uji cepat di HP
 
 ## Fase 2 — Setup proyek
@@ -122,3 +122,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 5] DataSource + simulator ber-seed (update 1x/detik) di src/sim/, metrik di panel, EnergyHud dengan grafik daya, notifikasi kamera, chip "Data simulasi" selalu tampil.
 - [Fase 5] Ringkasan dengan semua perangkat aktif, pilihan paket, dan tombol WhatsApp berpesan terisi; CTA penutup di luar pintu. Nomor dan harga masih contoh.
 - [Fase 5] Loader hanya menunggu ruangan, pintu, lightmap, HDRI; devices.glb dimuat di latar (diuji: ditahan 9 detik, status ready tercapai dalam 2,1 detik). Fase 5 selesai.
+- [Fase 1b] Screenshot browser 1280x720 di scroll 0, 0.25, 0.5, 0.75, 1: realistis ya, terang ya, objek utama terbaca ya. Terisi: tampilan smart lock tadinya polos, ditambah lukisan, rak kunci, dan bangku. 118.401 segitiga, GLB 4,80 MB.
