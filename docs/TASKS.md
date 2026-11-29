@@ -52,7 +52,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Efek cahaya (emissive/intensity) dikontrol di kode, bukan di Blender
 - [x] Interface `DataSource` + simulator, `EnergyHud` dengan label "Data simulasi"
 - [x] Ringkasan (semua perangkat menyala), paket, CTA WhatsApp
-- [ ] Muat aset bertahap (ruangan inti dulu, detail menyusul)
+- [x] Muat aset bertahap (ruangan inti dulu, detail menyusul)
 
 ## Fase 6 — Mobile dan performa (M3)
 - [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan real-time mati, partikel dikurangi
@@ -121,3 +121,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 5] Lampu (ramp + ganti suasana), area deteksi, aliran udara dingin, kerucut kamera, gelombang suara, jejak robot, dan debu (maks 40/15) dikontrol di kode; diperiksa di browser.
 - [Fase 5] DataSource + simulator ber-seed (update 1x/detik) di src/sim/, metrik di panel, EnergyHud dengan grafik daya, notifikasi kamera, chip "Data simulasi" selalu tampil.
 - [Fase 5] Ringkasan dengan semua perangkat aktif, pilihan paket, dan tombol WhatsApp berpesan terisi; CTA penutup di luar pintu. Nomor dan harga masih contoh.
+- [Fase 5] Loader hanya menunggu ruangan, pintu, lightmap, HDRI; devices.glb dimuat di latar (diuji: ditahan 9 detik, status ready tercapai dalam 2,1 detik). Fase 5 selesai.
