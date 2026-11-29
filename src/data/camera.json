@@ -1,0 +1,18 @@
+{
+  "loading": { "position": [-0.81, 1.16, 3.85], "target": [-0.81, 1.14, 3.07], "fov": 40 },
+  "ready": { "position": [-1.2, 1.5, 6.1], "target": [-1.2, 1.22, 3.0], "fov": 42 },
+  "doorway": { "position": [-1.18, 1.55, 3.35], "target": [-0.9, 1.2, 0.0], "fov": 52 },
+  "sections": {
+    "intro": { "position": [-1.15, 1.7, 2.15], "target": [0.2, 0.95, -1.8], "fov": 64 },
+    "lamp": { "position": [-0.85, 1.5, -0.1], "target": [-3.0, 1.2, -1.85], "fov": 52 },
+    "motion": { "position": [-0.7, 1.75, -0.7], "target": [-3.4, 1.55, 1.7], "fov": 58 },
+    "thermostat": { "position": [-1.15, 1.55, -0.65], "target": [-2.1, 1.75, -2.95], "fov": 54 },
+    "cctv": { "position": [0.7, 1.55, 0.35], "target": [2.65, 2.05, -2.6], "fov": 56 },
+    "lock": { "position": [-0.35, 1.4, 1.55], "target": [-0.9, 1.12, 3.0], "fov": 48 },
+    "speaker": { "position": [-0.15, 1.3, -1.25], "target": [-0.95, 0.85, -2.7], "fov": 50 },
+    "vacuum": { "position": [1.8, 1.75, -0.95], "target": [0.1, 0.2, 0.75], "fov": 54 },
+    "energy": { "position": [2.7, 2.05, 2.35], "target": [-0.8, 0.9, -0.8], "fov": 64 },
+    "summary": { "position": [0.4, 2.2, 2.6], "target": [-0.2, 0.9, -1.0], "fov": 66 },
+    "cta": { "position": [-1.2, 1.55, 5.9], "target": [-1.2, 1.22, 3.0], "fov": 44 }
+  }
+}

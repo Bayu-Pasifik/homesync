@@ -33,7 +33,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 3 — Loader dan "Scroll to open"
 - [x] Loader smart lock dengan `useProgress` (ring progress, LED, min 1,2 detik)
-- [ ] Transisi loader ke scene (match cut)
+- [x] Transisi loader ke scene (match cut)
 - [ ] State machine: loading -> ready -> opening -> exploring -> summary
 - [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
 - [ ] Mainkan `lock_unlock` + `door_open`, kamera masuk, buka kunci scroll
@@ -106,3 +106,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 2] room.glb + devices.glb tampil dengan HDRI dan lightmap; decoder Draco di-host sendiri. KTX2 tidak dipasang karena semua texture WebP. Diperiksa lewat screenshot browser.
 - [Fase 1b] Cahaya jendela di Blender (matahari + area light) di-bake; di web: ACES exposure 1,1, intensitas di src/data/render.json. Terang tanpa area hitam (screenshot browser).
 - [Fase 3] Loader smart lock (render model asli) + ring progress dari useProgress, LED berkedip lalu solid, minimal 1,2 detik; diperiksa di browser.
+- [Fase 3] Match cut: kamera mulai di close-up kunci lalu mundur ke teras saat loader membesar dan memudar (src/data/camera.json, CameraRig).

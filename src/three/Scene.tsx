@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { ACESFilmicToneMapping } from 'three';
 import render from '../data/render.json';
 import { ASSETS } from './assets';
+import { CameraRig } from './CameraRig';
 import { Devices } from './Devices';
 import { LoadProgress, SceneReady } from './LoadBridge';
 import { RoomModel } from './RoomModel';
@@ -12,12 +13,12 @@ export default function Scene() {
   return (
     <Canvas
       dpr={[1, 2]}
-      camera={{ position: [-1.5, 1.65, 2.8], fov: 62, near: 0.05, far: 60 }}
+      camera={{ position: [-0.81, 1.16, 3.85], fov: 40, near: 0.05, far: 60 }}
       gl={{ toneMapping: ACESFilmicToneMapping, toneMappingExposure: render.exposure }}
-      onCreated={({ camera }) => camera.lookAt(0.5, 0.95, -1.5)}
     >
       <color attach="background" args={[render.background]} />
       <LoadProgress />
+      <CameraRig />
       <Suspense fallback={null}>
         <Environment files={ASSETS.hdri} environmentIntensity={render.environmentIntensity} />
         <RoomModel />

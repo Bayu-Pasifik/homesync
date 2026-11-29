@@ -95,7 +95,7 @@ def _animate(door, handles, knob, bolt):
 
 def _glow():
     """Warm light leaking around the closed door; the app fades it out on opening."""
-    mat = flat("door_glow", "#FFE2B0", emit="#FFC774", emit_strength=3.0)
+    mat = flat("door_glow", "#FFE2B0", emit="#FFB65C", emit_strength=5.0)
     y = DOOR_Y - THICK / 2 + 0.004
     x0, x1 = DOOR_X - DOOR_W / 2, DOOR_X + DOOR_W / 2
     strips = [box("glow_l", (0.008, 0.004, TALL), (x0 + 0.004, y, TALL / 2), mat, "devices", bevel=0.0),
