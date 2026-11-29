@@ -3,7 +3,7 @@
 Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 0 — Persiapan
-- [ ] Tentukan 7 perangkat final (lampu, sensor gerak, AC/termostat, CCTV, smart lock, speaker, robot penyedot)
+- [x] Tentukan 7 perangkat final (lampu, sensor gerak, AC/termostat, CCTV, smart lock, speaker, robot penyedot)
 - [ ] Tulis teks placeholder tiap perangkat + 3 paket (Basic, Plus, Premium)
 - [ ] Kumpulkan referensi gaya ruang tamu (terang, hangat, penuh detail)
 - [ ] Siapkan Blender + Blender MCP, uji dengan objek sederhana
@@ -87,3 +87,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Catatan kerja
 <!-- Claude Code: tulis ringkasan singkat tiap task selesai di sini -->
 - [Fase 0] Repo git dibuat (branch main), CLAUDE.md di root, dokumen dipindah ke docs/, remote GitHub tersambung.
+- [Fase 0] 7 perangkat final dan nama node/clip ditetapkan di docs/DEVICES.md.
