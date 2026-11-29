@@ -68,7 +68,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Lengkapi `docs/ASSETS.md`: semua aset punya sumber dan lisensi
 - [x] Halaman/section "Kredit" bila ada lisensi yang mewajibkan
 - [x] Hapus logo dan merek dagang dari perangkat
-- [ ] Meta SEO, Open Graph, favicon
+- [x] Meta SEO, Open Graph, favicon
 
 ## Fase 7 — Deploy (M4)
 - [ ] `vite.config.ts` dengan `base: './'`
@@ -131,3 +131,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 6b] docs/ASSETS.md lengkap: semua aset luar punya sumber dan lisensi; dua aset tak terpakai dibuang.
 - [Fase 6b] Tidak ada lisensi yang mewajibkan kredit tampil; catatan lisensi pustaka ikut build sebagai licenses.txt.
 - [Fase 6b] Merek pada tekstur jam dan laptop dihapus saat build (tools/blender/debrand.py), diperiksa lewat render dekat; perangkat buatan sendiri tanpa logo.
+- [Fase 6b] Judul, deskripsi, Open Graph (public/images/og.jpg), favicon, robots.txt; teks dari home.json. Isi site.url dengan domain asli agar pratinjau tautan tampil.

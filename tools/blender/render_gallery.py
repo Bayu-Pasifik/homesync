@@ -49,3 +49,15 @@ for name, (position, target, lens) in SHOTS.items():
     scene.render.filepath = str(OUT / f"{name}.webp")
     bpy.ops.render.render(write_still=True)
     print("rendered", name)
+
+# Social preview image.
+position, target, lens = SHOTS["intro"]
+camera.location = position
+camera.rotation_euler = (Vector(target) - Vector(position)).to_track_quat("-Z", "Y").to_euler()
+camera.data.lens = lens
+scene.render.resolution_x, scene.render.resolution_y = 1200, 630
+scene.render.image_settings.file_format = "JPEG"
+scene.render.image_settings.quality = 82
+scene.render.filepath = str(OUT.parent / "og.jpg")
+bpy.ops.render.render(write_still=True)
+print("rendered og")

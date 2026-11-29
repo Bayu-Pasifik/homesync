@@ -68,6 +68,8 @@ export interface Package {
 export interface HomeContent {
   site: {
     brand: string;
+    /** Public address ending in a slash, used for social previews. */
+    url: string;
     tagline: string;
     description: string;
     whatsapp: string;
