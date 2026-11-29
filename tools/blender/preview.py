@@ -57,4 +57,5 @@ def main():
         print("rendered", shot)
 
 
-main()
+if __name__ == "__main__":
+    main()
