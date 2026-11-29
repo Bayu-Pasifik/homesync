@@ -1,0 +1,106 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--pad-x);
+  background: var(--bg);
+}
+
+.loader__lock {
+  position: relative;
+  width: min(360px, 78vw, 56vh);
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.loader__lock img,
+.loader__lock svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.loader__lock svg {
+  position: absolute;
+  inset: 0;
+}
+
+.loader__track,
+.loader__ring {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.loader__track {
+  stroke: var(--paper);
+  opacity: 0.7;
+}
+
+.loader__ring {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+
+.loader__led {
+  fill: var(--accent);
+}
+
+.loader__led.is-blinking {
+  fill: var(--sage);
+  animation: loader-blink 0.36s steps(2, start) infinite;
+}
+
+.loader__led.is-solid {
+  fill: var(--sage);
+  filter: drop-shadow(0 0 2px var(--sage));
+}
+
+.loader__text {
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.loader__percent {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Match cut: push into the lock while the real 3D lock takes over. */
+.loader.is-leaving {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.55s ease 0.3s,
+    visibility 0s linear 0.9s;
+}
+
+.loader.is-leaving .loader__lock {
+  transform: scale(2.1);
+}
+
+@keyframes loader-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__led.is-blinking {
+    animation: none;
+  }
+
+  .loader.is-leaving .loader__lock {
+    transform: none;
+  }
+}
