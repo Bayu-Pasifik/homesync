@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.zip
+*.blend1
+*.blend2
+*.log
+.env
+.env.*
+.cache/
+.playwright-mcp/
+assets-src/downloads/

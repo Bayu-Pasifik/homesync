@@ -1,0 +1,89 @@
+# TASKS — HomeSync
+
+Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
+
+## Fase 0 — Persiapan
+- [ ] Tentukan 7 perangkat final (lampu, sensor gerak, AC/termostat, CCTV, smart lock, speaker, robot penyedot)
+- [ ] Tulis teks placeholder tiap perangkat + 3 paket (Basic, Plus, Premium)
+- [ ] Kumpulkan referensi gaya ruang tamu (terang, hangat, penuh detail)
+- [ ] Siapkan Blender + Blender MCP, uji dengan objek sederhana
+- [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
+
+## Fase 1 — Prototype ruangan dan pintu (M1)
+- [ ] Cari/siapkan aset (HDRI terang, texture kayu/plester/kain) dan catat di `docs/ASSETS.md`
+- [ ] Bangun `room_shell` (dinding, lantai, jendela, pintu depan) dengan material PBR
+- [ ] Tambahkan furnitur inti: sofa, meja kopi, karpet, rak TV, tanaman
+- [ ] Buat `dev_lock_01` + animasi `lock_unlock` dan `door_open`
+- [ ] Bake AO/lightmap ruangan, export GLB + Draco
+- [ ] Review: realistis? terang? tidak kosong? di bawah anggaran?
+- [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
+
+## Fase 1b — Kepadatan dan cahaya
+- [ ] Isi tiga lapisan kedalaman (depan, tengah, belakang) sesuai `STYLE.md` 7b
+- [ ] Atur cahaya jendela, HDRI, exposure, tone mapping
+- [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang dan terisi
+- [ ] Cek ukuran dan uji cepat di HP
+
+## Fase 2 — Setup proyek
+- [ ] Inisialisasi Vite + React + TypeScript
+- [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
+- [ ] Buat `tokens.css` dari `STYLE.md`
+- [ ] Buat `home.json` + tipe TypeScript sesuai PRD
+- [ ] Konfigurasi Draco/KTX2 loader, tampilkan `room.glb` dengan HDRI
+
+## Fase 3 — Loader dan "Scroll to open"
+- [ ] Loader smart lock dengan `useProgress` (ring progress, LED, min 1,2 detik)
+- [ ] Transisi loader ke scene (match cut)
+- [ ] State machine: loading -> ready -> opening -> exploring -> summary
+- [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
+- [ ] Mainkan `lock_unlock` + `door_open`, kamera masuk, buka kunci scroll
+
+## Fase 4 — Perangkat dan scroll
+- [ ] Satu pin utama + master timeline GSAP (scrub) + Lenis
+- [ ] `CameraRig` di jalur kurva, titik kamera dicek agar tidak menembus furnitur
+- [ ] `DevicePanel` + `LeaderLine` dari `home.json`
+- [ ] Animasi perangkat dihubungkan ke rentang scroll (maju dan mundur)
+- [ ] Progress rail + lompat ke perangkat
+- [ ] Jeda ringan antar perangkat (angka naik / fakta singkat)
+
+## Fase 5 — Model dan animasi lengkap (M2)
+- [ ] Buat/cari semua perangkat: lampu, sensor gerak, termostat/AC, CCTV, speaker, robot penyedot, hub
+- [ ] Animasi: `lamp_on_*`, `cctv_pan_loop`, `thermostat_dial`, `speaker_pulse_loop`, `vacuum_loop`, `curtain_open`
+- [ ] Efek cahaya (emissive/intensity) dikontrol di kode, bukan di Blender
+- [ ] Interface `DataSource` + simulator, `EnergyHud` dengan label "Data simulasi"
+- [ ] Ringkasan (semua perangkat menyala), paket, CTA WhatsApp
+- [ ] Muat aset bertahap (ruangan inti dulu, detail menyusul)
+
+## Fase 6 — Mobile dan performa (M3)
+- [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan real-time mati, partikel dikurangi
+- [ ] Texture dikompres (WebP/KTX2), total GLB di bawah 8 MB
+- [ ] Uji scroll lock dan pin di Android dan iOS Safari
+- [ ] Fallback tanpa WebGL (galeri 2D bergulir)
+- [ ] Hormati `prefers-reduced-motion`
+- [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
+- [ ] Review kecerahan dan kepadatan di HP dengan kecerahan layar rendah
+
+## Fase 6b — Konten dan legal
+- [ ] Ganti teks, paket, harga, dan kontak asli
+- [ ] Lengkapi `docs/ASSETS.md`: semua aset punya sumber dan lisensi
+- [ ] Halaman/section "Kredit" bila ada lisensi yang mewajibkan
+- [ ] Hapus logo dan merek dagang dari perangkat
+- [ ] Meta SEO, Open Graph, favicon
+
+## Fase 7 — Deploy (M4)
+- [ ] `vite.config.ts` dengan `base: './'`
+- [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
+- [ ] `npm run build`, upload isi `dist/` ke shared hosting
+- [ ] Uji di domain asli (desktop + HP)
+- [ ] README singkat: cara ganti konten, model, dan sumber data
+
+## Backlog (opsional)
+- [ ] Pilihan paket yang mengganti perangkat menyala
+- [ ] Toggle suasana siang/sore
+- [ ] Kalkulator estimasi biaya
+- [ ] Suara ambient dan klik halus (default mati)
+- [ ] Sambung simulator ke API/WebSocket sungguhan
+
+## Catatan kerja
+<!-- Claude Code: tulis ringkasan singkat tiap task selesai di sini -->
+- [Fase 0] Repo git dibuat (branch main), CLAUDE.md di root, dokumen dipindah ke docs/, remote GitHub tersambung.
