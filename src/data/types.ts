@@ -70,6 +70,8 @@ export interface HomeContent {
     simulationLabel: string;
     liveLabel: string;
     railLabel: string;
+    previous: string;
+    next: string;
     ctaButton: string;
     backToTop: string;
     fallbackNotice: string;

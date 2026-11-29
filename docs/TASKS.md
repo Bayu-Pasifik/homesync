@@ -43,7 +43,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `CameraRig` di jalur kurva, titik kamera dicek agar tidak menembus furnitur
 - [x] `DevicePanel` + `LeaderLine` dari `home.json`
 - [x] Animasi perangkat dihubungkan ke rentang scroll (maju dan mundur)
-- [ ] Progress rail + lompat ke perangkat
+- [x] Progress rail + lompat ke perangkat
 - [ ] Jeda ringan antar perangkat (angka naik / fakta singkat)
 
 ## Fase 5 — Model dan animasi lengkap (M2)
@@ -116,3 +116,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 5] Lampu, sensor gerak, termostat + AC, CCTV, speaker, robot penyedot + dock, hub dibuat lewat skrip; pintu dipisah ke entry.glb agar dimuat lebih dulu. 114.994 segitiga, GLB 4,76 MB.
 - [Fase 5] Clip lamp_on_01, cctv_pan_loop, thermostat_dial, speaker_pulse_loop, vacuum_loop, curtain_open diverifikasi di GLB (inspect-glb.mjs).
 - [Fase 4] lamp_on_01, thermostat_dial, curtain_open, lock_unlock, door_open di-scrub scroll (maju dan mundur, diuji di browser); CCTV, speaker, robot berputar sebagai ambient.
+- [Fase 4] Progress rail (titik di desktop, stepper di HP) dengan lompat ke bagian; diuji maju dan mundur di browser.

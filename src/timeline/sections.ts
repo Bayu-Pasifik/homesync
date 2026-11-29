@@ -40,3 +40,11 @@ export function isFocused(id: SectionId, progress: number) {
   if (id === 'cta') return local > 0.35;
   return local > 0.14 && local < 0.9;
 }
+
+/** Progress at which a section is fully shown; used when jumping to it. */
+export function stopOf(id: SectionId) {
+  const [from, to] = SECTIONS.find((item) => item.id === id)!.range;
+  if (id === 'intro') return from;
+  if (id === 'cta') return to;
+  return from + (to - from) * 0.7;
+}
