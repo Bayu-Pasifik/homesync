@@ -25,7 +25,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [ ] Cek ukuran dan uji cepat di HP
 
 ## Fase 2 — Setup proyek
-- [ ] Inisialisasi Vite + React + TypeScript
+- [x] Inisialisasi Vite + React + TypeScript
 - [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
 - [ ] Buat `tokens.css` dari `STYLE.md`
 - [ ] Buat `home.json` + tipe TypeScript sesuai PRD
@@ -99,3 +99,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 1] Review render Cycles (entry, wide, sofa, window, back): realistis ya (PBR, bayangan lembut); terang ya; anggaran ya (82.746 segitiga < 120.000; GLB 3,75 MB < 8 MB). Tidak kosong: BELUM, dinding kiri dan depan masih polos, diperbaiki di Fase 1b.
 - [Fase 1] Perintah, prompt, dan catatan teknis Blender di docs/BLENDER_PROMPTS.md. Fase 1 selesai.
 - [Fase 1b] Tiga lapisan terisi (tanaman, buku, vas, lukisan buatan sendiri, jam, sideboard, gantungan mantel, lampu gantung); 106.954 segitiga, GLB 4,74 MB.
+- [Fase 2] Vite 8 + React 19 + TypeScript strict, ESLint dan Prettier; npm run build lolos.
