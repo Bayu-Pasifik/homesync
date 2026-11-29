@@ -9,3 +9,4 @@ dist/
 .cache/
 .playwright-mcp/
 assets-src/downloads/
+__pycache__/

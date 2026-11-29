@@ -92,24 +92,35 @@ def _view_image(width=512, height=384):
     return out
 
 
-def _backdrop():
-    mat = flat("window_view", "#000000", rough=1.0)
+def _picture(name, verts, strength):
+    """Self-lit quad showing the painted garden."""
+    mat = flat(f"{name}_mat", "#000000", rough=0.6)
     nodes = mat.node_tree.nodes
     tex = nodes.new("ShaderNodeTexImage")
-    tex.image = _view_image()
+    tex.image = bpy.data.images.get("window_view") or _view_image()
     shader = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
     mat.node_tree.links.new(tex.outputs["Color"], shader.inputs["Emission Color"])
-    shader.inputs["Emission Strength"].default_value = 2.6
-    mesh = bpy.data.meshes.new("room_window_view")
-    x = HALF_W + 0.75
-    verts = [(x, WIN_Y1 + 1.0, -0.2), (x, WIN_Y0 - 1.0, -0.2),
-             (x, WIN_Y0 - 1.0, 3.4), (x, WIN_Y1 + 1.0, 3.4)]
+    shader.inputs["Emission Strength"].default_value = strength
+    mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], [(0, 1, 2, 3)])
     uv = mesh.uv_layers.new(name="UVMap")
     for i, co in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
         uv.data[i].uv = co
     mesh.materials.append(mat)
-    view = link(bpy.data.objects.new("room_window_view", mesh), "room")
+    return link(bpy.data.objects.new(name, mesh), "room")
+
+
+def painted_screen(name, centre, size):
+    """TV wallpaper facing -Y, so the screen never reads as a black block."""
+    (x, y, z), (w, h) = centre, size
+    _picture(name, [(x - w / 2, y, z - h / 2), (x + w / 2, y, z - h / 2),
+                    (x + w / 2, y, z + h / 2), (x - w / 2, y, z + h / 2)], 0.9)
+
+
+def _backdrop():
+    x = HALF_W + 0.75
+    view = _picture("room_window_view", [(x, WIN_Y1 + 1.0, -0.2), (x, WIN_Y0 - 1.0, -0.2),
+                                         (x, WIN_Y0 - 1.0, 3.4), (x, WIN_Y1 + 1.0, 3.4)], 2.6)
     # The backdrop must not block sunlight entering the window.
     view.visible_shadow = view.visible_diffuse = False
 

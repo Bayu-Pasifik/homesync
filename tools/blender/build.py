@@ -9,10 +9,11 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
 import lib  # noqa: E402
 
 # Optional modules are added as the project grows.
-MODULES = ["room_shell", "furniture", "decor", "door_lock", "devices", "lights"]
+MODULES = ["room_shell", "furniture", "plants", "decor", "door_lock", "devices", "lights"]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for name in MODULES:

@@ -58,7 +58,7 @@ def flat(name, color, rough=0.5, metal=0.0, emit=None, emit_strength=0.0, alpha=
     return mat
 
 
-def _recolor(img, tone, contrast):
+def recolor(img, tone, contrast):
     """Shift a texture to a target colour while keeping its grain (glTF safe)."""
     pixels = np.empty(img.size[0] * img.size[1] * 4, np.float32)
     img.pixels.foreach_get(pixels)
@@ -94,7 +94,7 @@ def pbr(name, texture, tone=None, contrast=1.0, size=1024, normal=0.6):
 
     color = image("Diffuse")
     if tone:
-        _recolor(color.image, tone, contrast)
+        recolor(color.image, tone, contrast)
     links.new(color.outputs["Color"], shader.inputs["Base Color"])
     links.new(image("Rough", True).outputs["Color"], shader.inputs["Roughness"])
     bump = nodes.new("ShaderNodeNormalMap")
