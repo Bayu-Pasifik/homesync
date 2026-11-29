@@ -1,20 +1,18 @@
+import { useGLTF } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useMemo } from 'react';
-import { AnimationClip, Color, MathUtils, Mesh, MeshStandardMaterial, Object3D } from 'three';
+import { Color, MathUtils, Mesh, MeshStandardMaterial } from 'three';
 import render from '../../data/render.json';
 import { experience, isTouring } from '../../state/experience';
 import { motion } from '../../state/motion';
 import { doorState } from '../../timeline/door';
+import { ASSETS } from '../assets';
 import { token } from '../tokens';
 import { useScrubbedClip } from '../useScrubbedClip';
 
-interface Props {
-  scene: Object3D;
-  animations: AnimationClip[];
-}
-
 /** Front door, smart lock LED, the light leaking around the door and the exposure lift. */
-export function Entry({ scene, animations }: Props) {
+export function Entry() {
+  const { scene, animations } = useGLTF(ASSETS.entry, ASSETS.draco);
   useScrubbedClip(scene, animations, 'lock_unlock', () => doorState().unlock);
   useScrubbedClip(scene, animations, 'door_open', () => doorState().door);
 
@@ -40,5 +38,5 @@ export function Entry({ scene, animations }: Props) {
     gl.toneMappingExposure = MathUtils.lerp(render.porchExposure, render.exposure, lights);
   });
 
-  return null;
+  return <primitive object={scene} />;
 }

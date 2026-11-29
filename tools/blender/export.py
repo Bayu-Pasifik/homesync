@@ -31,4 +31,5 @@ def export(collection, filename, animated):
 
 OUT.mkdir(parents=True, exist_ok=True)
 export("room", "room.glb", False)
+export("entry", "entry.glb", True)
 export("devices", "devices.glb", True)

@@ -47,7 +47,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [ ] Jeda ringan antar perangkat (angka naik / fakta singkat)
 
 ## Fase 5 — Model dan animasi lengkap (M2)
-- [ ] Buat/cari semua perangkat: lampu, sensor gerak, termostat/AC, CCTV, speaker, robot penyedot, hub
+- [x] Buat/cari semua perangkat: lampu, sensor gerak, termostat/AC, CCTV, speaker, robot penyedot, hub
 - [ ] Animasi: `lamp_on_*`, `cctv_pan_loop`, `thermostat_dial`, `speaker_pulse_loop`, `vacuum_loop`, `curtain_open`
 - [ ] Efek cahaya (emissive/intensity) dikontrol di kode, bukan di Blender
 - [ ] Interface `DataSource` + simulator, `EnergyHud` dengan label "Data simulasi"
@@ -113,3 +113,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 4] Satu ScrollTrigger pin + timeline GSAP scrub 0,6 di atas Lenis, total 13,5 layar; tambahan dependency @gsap/react (sekitar 1 KB). Diuji di browser.
 - [Fase 4] Kamera di CatmullRomCurve3 dengan titik di src/data/camera.json; diperiksa screenshot di 12 titik fokus dan 12 titik transisi, tidak menembus furnitur. Keluar rumah dengan berjalan mundur lewat pintu.
 - [Fase 4] Panel perangkat dari home.json + garis penunjuk ke node perangkat; kamera menggeser bingkai agar perangkat tidak tertutup panel.
+- [Fase 5] Lampu, sensor gerak, termostat + AC, CCTV, speaker, robot penyedot + dock, hub dibuat lewat skrip; pintu dipisah ke entry.glb agar dimuat lebih dulu. 114.994 segitiga, GLB 4,76 MB.

@@ -7,6 +7,7 @@ import { ASSETS } from './assets';
 import { AnchorTracker } from './AnchorTracker';
 import { CameraRig } from './CameraRig';
 import { Devices } from './Devices';
+import { Entry } from './devices/Entry';
 import { LoadProgress, SceneReady } from './LoadBridge';
 import { RoomModel } from './RoomModel';
 
@@ -23,10 +24,14 @@ export default function Scene() {
       <Suspense fallback={null}>
         <Environment files={ASSETS.hdri} environmentIntensity={render.environmentIntensity} />
         <RoomModel />
-        <Devices />
-        <AnchorTracker />
+        <Entry />
         <SceneReady />
       </Suspense>
+      {/* A separate boundary, so these never hold back the loader. */}
+      <Suspense fallback={null}>
+        <Devices />
+      </Suspense>
+      <AnchorTracker />
     </Canvas>
   );
 }

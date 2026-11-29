@@ -1,27 +1,19 @@
-import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useMemo } from 'react';
-import { Box3, Vector3 } from 'three';
+import { Box3, Object3D, Vector3 } from 'three';
 import { content } from '../data/content';
 import { anchor } from '../state/anchor';
 import { experience } from '../state/experience';
 import { SECTIONS } from '../timeline/sections';
-import { ASSETS } from './assets';
 
 const point = new Vector3();
 const box = new Box3();
+const nodeNames = new Map<string, string>(content.devices.map((d) => [d.id, d.node]));
 
 /** Projects the active device onto the screen for the leader line. */
 export function AnchorTracker() {
-  const { scene } = useGLTF(ASSETS.devices, ASSETS.draco);
-  const nodes = useMemo(
-    () => new Map(content.devices.map((device) => [device.id, scene.getObjectByName(device.node)])),
-    [scene],
-  );
-
-  useFrame(({ camera, size }) => {
-    const id = SECTIONS[experience.get().section]?.id;
-    const node = nodes.get(id as never);
+  useFrame(({ camera, scene, size }) => {
+    const id = SECTIONS[experience.get().section]?.id ?? '';
+    const node: Object3D | undefined = scene.getObjectByName(nodeNames.get(id) ?? '');
     if (!node) {
       anchor.visible = false;
       return;

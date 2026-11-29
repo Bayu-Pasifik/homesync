@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 from lib import BLEND_PATH, ROOT  # noqa: E402
-from preview import use_gpu  # noqa: E402
+from preview import open_curtains, use_gpu  # noqa: E402
 from uv_atlas import unwrap  # noqa: E402
 
 # Foliage, self-lit and finely slatted objects keep image based lighting only.
@@ -30,6 +30,15 @@ def targets():
         if obj.type == "MESH" and not skip:
             keep.append(obj)
     return keep
+
+
+def still_life():
+    """Open the curtains and hide what moves, so no shadow of it gets baked."""
+    open_curtains()
+    moving = [bpy.data.objects[name] for name in ("dev_vacuum", "dev_cctv_head")]
+    for obj in moving:
+        obj.hide_render = True
+    return moving
 
 
 def bake(objects, size, samples):
@@ -95,10 +104,15 @@ def main():
     bpy.context.scene.frame_set(0)
     glass = bpy.data.objects.get("room_window_glass")
     glass.hide_render = True
+    moving = still_life()
     objects = targets()
     unwrap(objects)
     encode(bake(objects, size, samples), size)
     glass.hide_render = False
+    for obj in moving:
+        obj.hide_render = False
+    for name in ("dev_curtain_l", "dev_curtain_r"):
+        bpy.data.objects[name].animation_data.use_nla = True
     for obj in objects:
         obj.data.uv_layers.active_index = 0
         obj["lightmap"] = 1
