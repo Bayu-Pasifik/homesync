@@ -20,7 +20,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 1b — Kepadatan dan cahaya
 - [x] Isi tiga lapisan kedalaman (depan, tengah, belakang) sesuai `STYLE.md` 7b
-- [ ] Atur cahaya jendela, HDRI, exposure, tone mapping
+- [x] Atur cahaya jendela, HDRI, exposure, tone mapping
 - [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang dan terisi
 - [ ] Cek ukuran dan uji cepat di HP
 
@@ -104,3 +104,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 2] Token warna, font, ukuran di src/styles/tokens.css; tambahan --accent-strong demi kontras AA; font Google dicek (OFL).
 - [Fase 2] Tipe di src/data/types.ts; src/data/content.ts memeriksa bentuk home.json saat kompilasi.
 - [Fase 2] room.glb + devices.glb tampil dengan HDRI dan lightmap; decoder Draco di-host sendiri. KTX2 tidak dipasang karena semua texture WebP. Diperiksa lewat screenshot browser.
+- [Fase 1b] Cahaya jendela di Blender (matahari + area light) di-bake; di web: ACES exposure 1,1, intensitas di src/data/render.json. Terang tanpa area hitam (screenshot browser).
