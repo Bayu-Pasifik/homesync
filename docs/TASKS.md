@@ -40,7 +40,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 4 — Perangkat dan scroll
 - [x] Satu pin utama + master timeline GSAP (scrub) + Lenis
-- [ ] `CameraRig` di jalur kurva, titik kamera dicek agar tidak menembus furnitur
+- [x] `CameraRig` di jalur kurva, titik kamera dicek agar tidak menembus furnitur
 - [ ] `DevicePanel` + `LeaderLine` dari `home.json`
 - [ ] Animasi perangkat dihubungkan ke rentang scroll (maju dan mundur)
 - [ ] Progress rail + lompat ke perangkat
@@ -111,3 +111,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 3] Scroll terkunci (Lenis stop) sampai scroll/ketuk/tombol "Buka"; teks petunjuk dari home.json. Diuji: scroll tetap 0 dan fase berpindah ke opening.
 - [Fase 3] Urutan buka: kunci 0,5 s, pintu 1,2 s, kamera masuk, exposure naik, scroll dibuka. Diperiksa lewat screenshot browser. Fase 3 selesai.
 - [Fase 4] Satu ScrollTrigger pin + timeline GSAP scrub 0,6 di atas Lenis, total 13,5 layar; tambahan dependency @gsap/react (sekitar 1 KB). Diuji di browser.
+- [Fase 4] Kamera di CatmullRomCurve3 dengan titik di src/data/camera.json; diperiksa screenshot di 12 titik fokus dan 12 titik transisi, tidak menembus furnitur. Keluar rumah dengan berjalan mundur lewat pintu.
