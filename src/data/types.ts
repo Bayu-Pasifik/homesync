@@ -20,6 +20,17 @@ export type MetricKey =
 
 export type DeviceId = 'lamp' | 'motion' | 'thermostat' | 'cctv' | 'lock' | 'speaker' | 'vacuum';
 
+export type StatusKey =
+  | 'locked'
+  | 'unlocked'
+  | 'motion'
+  | 'calm'
+  | 'recording'
+  | 'playing'
+  | 'standby'
+  | 'cleaning'
+  | 'docked';
+
 export interface Metric {
   key: MetricKey;
   label: string;
@@ -70,6 +81,10 @@ export interface HomeContent {
     simulationLabel: string;
     liveLabel: string;
     railLabel: string;
+    energyHistory: string;
+    cameraAlert: string;
+    status: Record<StatusKey, string>;
+    events: string[];
     devicesSeen: string;
     previous: string;
     next: string;

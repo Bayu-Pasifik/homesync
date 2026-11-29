@@ -4,6 +4,7 @@ import type { Device, Section } from '../data/types';
 import { experience, isTouring } from '../state/experience';
 import { SECTIONS, type SectionId } from '../timeline/sections';
 import { LeaderLine } from './LeaderLine';
+import { Metrics } from './Metrics';
 import './DevicePanel.css';
 
 /** Sections explained by this panel; the others bring their own interface. */
@@ -35,6 +36,7 @@ export function DevicePanel() {
             <p className="eyebrow">{copy.eyebrow}</p>
             <h2 className="panel__title">{copy.title}</h2>
             <p className="panel__text">{copy.text}</p>
+            {device && visible && <Metrics metrics={device.metrics} />}
             {device && (
               <ul className="panel__features">
                 {device.features.map((feature) => (

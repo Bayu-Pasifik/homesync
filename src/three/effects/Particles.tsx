@@ -2,7 +2,8 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { AdditiveBlending, BufferAttribute, BufferGeometry, NormalBlending, Points } from 'three';
 import { PointsMaterial } from 'three';
-import { dotTexture, seeded } from './particleData';
+import { seededRandom } from '../../sim/random';
+import { dotTexture } from './particleData';
 
 type Place = (random: [number, number, number], time: number) => [number, number, number];
 
@@ -19,7 +20,7 @@ interface Props {
 export function Particles({ count, color, size, place, strength, glow }: Props) {
   const points = useRef<Points>(null);
   const { geometry, material, randoms } = useMemo(() => {
-    const random = seeded(count * 31);
+    const random = seededRandom(count * 31);
     const buffer = new BufferGeometry();
     buffer.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3));
     return {

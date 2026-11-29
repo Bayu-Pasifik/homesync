@@ -5,6 +5,8 @@ import type { RefObject } from 'react';
 import { scrollToPosition } from '../scroll/smoothScroll';
 import { experience, goTo, isTouring } from '../state/experience';
 import { motion } from '../state/motion';
+import { dataSource } from '../sim';
+import { houseState } from '../timeline/house';
 import { isFocused, localProgress, SECTIONS, sectionAt } from '../timeline/sections';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -25,6 +27,7 @@ function sync() {
     approaching: localProgress(id, motion.progress) < 0.5,
   });
   if (isTouring(phase)) goTo(motion.progress >= SUMMARY_START ? 'summary' : 'exploring');
+  dataSource.send(houseState());
 }
 
 /** One pinned stage and one scrubbed master timeline drive the whole experience. */
