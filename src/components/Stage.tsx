@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef } from 'react';
 import { useTour } from '../hooks/useTour';
+import { DevicePanel } from './DevicePanel';
 
 const Scene = lazy(() => import('../three/Scene'));
 
@@ -17,6 +18,7 @@ export function Stage() {
             <Scene />
           </Suspense>
         </div>
+        <DevicePanel />
       </div>
     </div>
   );

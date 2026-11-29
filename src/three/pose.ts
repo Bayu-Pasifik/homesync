@@ -40,11 +40,25 @@ export function mixPose(out: Pose, a: Pose, b: Pose, t: number) {
 const REFERENCE_ASPECT = 1.5;
 const MAX_FOV = 86;
 
-export function applyPose(camera: PerspectiveCamera, pose: Pose) {
+export interface Shift {
+  /** Share of the screen the subject moves right, to clear a side panel. */
+  x: number;
+  /** Share of the screen the subject moves up, to clear a bottom sheet. */
+  y: number;
+}
+
+export function applyPose(
+  camera: PerspectiveCamera,
+  pose: Pose,
+  shift: Shift,
+  size: { width: number; height: number },
+) {
   const narrow = Math.max(1, REFERENCE_ASPECT / camera.aspect) ** 0.65;
   const half = Math.tan(MathUtils.degToRad(pose.fov) / 2) * narrow;
   camera.fov = Math.min(MAX_FOV, MathUtils.radToDeg(Math.atan(half)) * 2);
   camera.position.copy(pose.position);
   camera.lookAt(pose.target);
-  camera.updateProjectionMatrix();
+  const { width, height } = size;
+  // setViewOffset also updates the projection matrix.
+  camera.setViewOffset(width, height, -shift.x * width, shift.y * height, width, height);
 }

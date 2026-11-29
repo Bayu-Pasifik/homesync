@@ -19,6 +19,8 @@ export const experience = createStore({
   sceneReady: false,
   /** Index into SECTIONS of the part of the tour on screen. */
   section: 0,
+  /** True while the camera is settled on the current section. */
+  focused: true,
 });
 
 export function goTo(phase: Phase) {

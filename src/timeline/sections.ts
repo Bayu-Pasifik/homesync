@@ -31,3 +31,12 @@ export function localProgress(id: SectionId, progress: number) {
   const [from, to] = section.range;
   return clamp01((progress - from) / (to - from));
 }
+
+/** Window inside a section where its interface is shown: after focus, before leaving. */
+export function isFocused(id: SectionId, progress: number) {
+  const local = localProgress(id, progress);
+  if (id === 'intro') return local < 0.8;
+  if (id === 'summary') return local > 0.1 && local < 0.8;
+  if (id === 'cta') return local > 0.35;
+  return local > 0.14 && local < 0.9;
+}

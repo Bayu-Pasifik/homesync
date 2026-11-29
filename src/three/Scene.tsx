@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { ACESFilmicToneMapping } from 'three';
 import render from '../data/render.json';
 import { ASSETS } from './assets';
+import { AnchorTracker } from './AnchorTracker';
 import { CameraRig } from './CameraRig';
 import { Devices } from './Devices';
 import { LoadProgress, SceneReady } from './LoadBridge';
@@ -23,6 +24,7 @@ export default function Scene() {
         <Environment files={ASSETS.hdri} environmentIntensity={render.environmentIntensity} />
         <RoomModel />
         <Devices />
+        <AnchorTracker />
         <SceneReady />
       </Suspense>
     </Canvas>

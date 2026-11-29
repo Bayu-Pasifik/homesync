@@ -1,0 +1,127 @@
+.panel {
+  position: absolute;
+  z-index: 10;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  padding: 18px var(--pad-x);
+  border-radius: var(--radius-card);
+  background: var(--paper-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+/* Soft pastel shapes so the card never feels flat. */
+.panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -18px;
+  left: -14px;
+  width: 96px;
+  height: 96px;
+  border-radius: 42% 58% 55% 45%;
+  background: var(--sage);
+  opacity: 0.45;
+}
+
+.panel.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-in),
+    transform 0.65s var(--ease-pop);
+}
+
+.panel__body {
+  display: grid;
+  gap: 8px;
+}
+
+.panel.is-visible .panel__body > * {
+  animation: panel-item 0.55s var(--ease-in) backwards;
+}
+
+.panel.is-visible .panel__body > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.panel.is-visible .panel__body > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.panel.is-visible .panel__body > :nth-child(n + 4) {
+  animation-delay: 0.21s;
+}
+
+.panel__title {
+  font-size: var(--text-lg);
+}
+
+.panel__text {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.panel__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel__features li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--mist);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+@media (min-width: 800px) {
+  .panel {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: var(--pad-x);
+    width: min(380px, 34vw);
+    padding: 28px;
+    translate: 0 -50%;
+  }
+
+  .panel__title {
+    font-size: var(--text-xl);
+  }
+
+  .panel__text {
+    font-size: var(--text-md);
+  }
+}
+
+@keyframes panel-item {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel.is-visible {
+    transform: none;
+  }
+
+  .panel.is-visible .panel__body > * {
+    animation: none;
+  }
+}
