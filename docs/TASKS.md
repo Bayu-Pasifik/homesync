@@ -11,7 +11,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 1 — Prototype ruangan dan pintu (M1)
 - [x] Cari/siapkan aset (HDRI terang, texture kayu/plester/kain) dan catat di `docs/ASSETS.md`
-- [ ] Bangun `room_shell` (dinding, lantai, jendela, pintu depan) dengan material PBR
+- [x] Bangun `room_shell` (dinding, lantai, jendela, pintu depan) dengan material PBR
 - [ ] Tambahkan furnitur inti: sofa, meja kopi, karpet, rak TV, tanaman
 - [ ] Buat `dev_lock_01` + animasi `lock_unlock` dan `door_open`
 - [ ] Bake AO/lightmap ruangan, export GLB + Draco
@@ -92,3 +92,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 0] Referensi gaya di docs/REFERENCES.md; HDRI pilihan: lebombo.
 - [Fase 0] Blender 5.3.0 + MCP diuji (buat bola ber-material, screenshot viewport) dan ekspor GLB Draco headless. Jalankan tools/blender/start_mcp.py untuk menyambungkan MCP.
 - [Fase 1] Aset CC0 Poly Haven (HDRI, 5 texture, 23 model) diunduh lewat tools/assets/fetch.mjs, lisensi dicatat di docs/ASSETS.md.
+- [Fase 1] room_shell (lantai oak, dinding plester + sage, bilah kayu, jendela, teras) dibangkitkan skrip tools/blender/; sekitar 7 ribu segitiga.

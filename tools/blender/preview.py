@@ -1,0 +1,57 @@
+"""Render review shots of assets-src/homesync.blend.
+
+Usage: blender -b assets-src/homesync.blend --python tools/blender/preview.py -- <out_dir> [names]
+"""
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+# name: (camera position, look-at point, focal length) in Blender axes.
+SHOTS = {
+    "entry": ((-1.1, -6.2, 1.55), (-1.1, -3.0, 1.2), 32),
+    "wide": ((-1.5, -2.8, 1.65), (0.5, 1.5, 0.95), 20),
+    "sofa": ((1.9, -1.7, 1.55), (-2.4, 0.9, 0.75), 24),
+    "window": ((-2.2, -1.6, 1.55), (2.8, 1.0, 0.95), 24),
+    "back": ((2.2, 2.0, 1.7), (-1.4, -2.6, 1.0), 22),
+}
+
+
+def use_gpu(scene):
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    try:
+        prefs.compute_device_type = "OPTIX"
+        prefs.get_devices()
+        for device in prefs.devices:
+            device.use = device.type == "OPTIX"
+        scene.cycles.device = "GPU"
+    except TypeError:
+        scene.cycles.device = "CPU"
+
+
+def main():
+    args = sys.argv[sys.argv.index("--") + 1:]
+    out = Path(args[0])
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    use_gpu(scene)
+    scene.cycles.samples = 64
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x, scene.render.resolution_y = 960, 540
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.exposure = 0.1
+    camera = bpy.data.objects.new("review_cam", bpy.data.cameras.new("review_cam"))
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    for name in args[1:] or SHOTS:
+        position, target, lens = SHOTS[name]
+        camera.location = position
+        camera.rotation_euler = (Vector(target) - Vector(position)).to_track_quat("-Z", "Y").to_euler()
+        camera.data.lens = lens
+        scene.render.filepath = str(out / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+        print("rendered", name)
+
+
+main()
