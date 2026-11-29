@@ -70,6 +70,7 @@ export interface HomeContent {
     simulationLabel: string;
     liveLabel: string;
     railLabel: string;
+    devicesSeen: string;
     previous: string;
     next: string;
     ctaButton: string;

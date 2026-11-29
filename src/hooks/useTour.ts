@@ -5,7 +5,7 @@ import type { RefObject } from 'react';
 import { scrollToPosition } from '../scroll/smoothScroll';
 import { experience, goTo, isTouring } from '../state/experience';
 import { motion } from '../state/motion';
-import { isFocused, SECTIONS, sectionAt } from '../timeline/sections';
+import { isFocused, localProgress, SECTIONS, sectionAt } from '../timeline/sections';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -18,7 +18,12 @@ let trigger: ScrollTrigger | undefined;
 function sync() {
   const { phase } = experience.get();
   const section = sectionAt(motion.progress);
-  experience.set({ section, focused: isFocused(SECTIONS[section]!.id, motion.progress) });
+  const { id } = SECTIONS[section]!;
+  experience.set({
+    section,
+    focused: isFocused(id, motion.progress),
+    approaching: localProgress(id, motion.progress) < 0.5,
+  });
   if (isTouring(phase)) goTo(motion.progress >= SUMMARY_START ? 'summary' : 'exploring');
 }
 

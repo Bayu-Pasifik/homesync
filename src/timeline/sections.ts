@@ -38,7 +38,7 @@ export function isFocused(id: SectionId, progress: number) {
   if (id === 'intro') return local < 0.8;
   if (id === 'summary') return local > 0.1 && local < 0.8;
   if (id === 'cta') return local > 0.35;
-  return local > 0.14 && local < 0.9;
+  return local > 0.18 && local < 0.86;
 }
 
 /** Progress at which a section is fully shown; used when jumping to it. */

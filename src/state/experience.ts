@@ -21,6 +21,8 @@ export const experience = createStore({
   section: 0,
   /** True while the camera is settled on the current section. */
   focused: true,
+  /** True in the first half of a section, while travelling towards it. */
+  approaching: true,
 });
 
 export function goTo(phase: Phase) {

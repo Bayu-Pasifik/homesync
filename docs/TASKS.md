@@ -44,7 +44,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `DevicePanel` + `LeaderLine` dari `home.json`
 - [x] Animasi perangkat dihubungkan ke rentang scroll (maju dan mundur)
 - [x] Progress rail + lompat ke perangkat
-- [ ] Jeda ringan antar perangkat (angka naik / fakta singkat)
+- [x] Jeda ringan antar perangkat (angka naik / fakta singkat)
 
 ## Fase 5 — Model dan animasi lengkap (M2)
 - [x] Buat/cari semua perangkat: lampu, sensor gerak, termostat/AC, CCTV, speaker, robot penyedot, hub
@@ -117,3 +117,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 5] Clip lamp_on_01, cctv_pan_loop, thermostat_dial, speaker_pulse_loop, vacuum_loop, curtain_open diverifikasi di GLB (inspect-glb.mjs).
 - [Fase 4] lamp_on_01, thermostat_dial, curtain_open, lock_unlock, door_open di-scrub scroll (maju dan mundur, diuji di browser); CCTV, speaker, robot berputar sebagai ambient.
 - [Fase 4] Progress rail (titik di desktop, stepper di HP) dengan lompat ke bagian; diuji maju dan mundur di browser.
+- [Fase 4] Di antara perangkat muncul hitungan naik dan satu fakta singkat. Fase 4 selesai.
