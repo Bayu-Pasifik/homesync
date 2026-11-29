@@ -6,6 +6,7 @@ Diuji di Blender 5.3.0. Scene dibangun dari skrip agar bisa diulang; Blender MCP
 
 ```bash
 node tools/assets/fetch.mjs
+blender -b --factory-startup --python tools/blender/shrink_hdri.py
 blender -b --factory-startup --python-exit-code 1 --python tools/blender/build.py
 blender -b assets-src/homesync.blend --python-exit-code 1 --python tools/blender/bake.py      # +-2,5 menit di RTX 5070
 blender -b assets-src/homesync.blend --python-exit-code 1 --python tools/blender/export.py

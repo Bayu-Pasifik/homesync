@@ -8,7 +8,7 @@ Lisensi Poly Haven diperiksa 2026-11-29: semua aset CC0, bebas dipakai komersial
 |---|---|---|---|---|---|---|
 | Draco decoder (dari paket three) | Pustaka | https://github.com/google/draco | Apache 2.0 | Tidak | `public/draco/` | Dicek |
 | Manrope, Inter, JetBrains Mono | Font | https://fonts.google.com | SIL OFL 1.1 | Tidak | Judul, isi, angka | Dicek |
-| `lebombo` | HDRI 1k | https://polyhaven.com/a/lebombo | CC0 | Tidak | Pencahayaan (`public/hdri/`) | Dicek |
+| `lebombo` | HDRI 1k | https://polyhaven.com/a/lebombo | CC0 | Tidak | Pencahayaan (`public/hdri/`, diperkecil ke 512 px) | Dicek |
 | `wood_floor` | Texture PBR 1K | https://polyhaven.com/a/wood_floor | CC0 | Tidak | Lantai | Dicek |
 | `white_plaster_02` | Texture PBR 1K | https://polyhaven.com/a/white_plaster_02 | CC0 | Tidak | Dinding, plafon | Dicek |
 | `wool_boucle` | Texture PBR 1K | https://polyhaven.com/a/wool_boucle | CC0 | Tidak | Sofa, karpet | Dicek |

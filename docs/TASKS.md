@@ -127,3 +127,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 6] Semua texture WebP 256-1024 px, total GLB 4,80 MB (batas 8 MB).
 - [Fase 6] Galeri 2D bergulir (gambar render, metrik, paket, CTA) saat WebGL2 tidak ada atau model gagal dimuat; bisa dilihat lewat ?2d. Kedua kasus diuji di browser.
 - [Fase 6] Reduced motion: kamera diam per bagian dengan fade, pintu terbuka seketika, partikel/loop/animasi CSS mati, smooth scroll mati. Diuji di emulasi browser.
+- [Fase 6] Lighthouse mobile (belum lolos): Accessibility 100, Best Practices 96, Performance 43 (target 70). Awal 29. LCP 36 s menjadi 5,0 s, TBT 8,0 s menjadi 2,5 s setelah render berhenti saat diam, warm up texture/shader, shell loader statis, font non-blocking, HDRI 512 px. Tanpa simulasi jaringan lambat, di PC uji: FCP 0,34 s, LCP 0,52 s.

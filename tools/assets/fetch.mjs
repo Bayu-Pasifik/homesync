@@ -1,7 +1,7 @@
 // Downloads the CC0 Poly Haven assets listed in manifest.json into assets-src/downloads.
 // Usage: node tools/assets/fetch.mjs
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,8 +34,6 @@ const files = async (id) => (await get(`https://api.polyhaven.com/files/${id}`))
 for (const [id, res] of Object.entries(manifest.hdri)) {
   const target = join(out, 'hdri', `${id}_${res}.hdr`);
   await download((await files(id)).hdri[res].hdr, target);
-  mkdirSync(join(root, 'public', 'hdri'), { recursive: true });
-  copyFileSync(target, join(root, 'public', 'hdri', `${id}_${res}.hdr`));
   console.log('hdri', id);
 }
 

@@ -11,7 +11,9 @@ import { FactBreak } from './FactBreak';
 import { ProgressRail } from './ProgressRail';
 import { SceneBoundary } from './SceneBoundary';
 
-const Scene = lazy(() => import('../three/Scene'));
+const afterPaint = () =>
+  new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done, 0)));
+const Scene = lazy(() => afterPaint().then(() => import('../three/Scene')));
 
 /** The pinned full screen stage: 3D scene with the floating interface on top. */
 export function Stage() {

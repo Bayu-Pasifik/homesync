@@ -7,7 +7,7 @@ export const ASSETS = {
   /** Everything else, loaded in the background. */
   devices: `${base}models/devices.glb`,
   lightmap: `${base}textures/lightmap.webp`,
-  hdri: `${base}hdri/lebombo_1k.hdr`,
+  hdri: `${base}hdri/lebombo_512.hdr`,
   /** Self hosted decoder, so no request leaves the site. */
   draco: `${base}draco/`,
 };
