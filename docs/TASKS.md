@@ -28,7 +28,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Inisialisasi Vite + React + TypeScript
 - [x] Pasang three, @react-three/fiber, drei, gsap, lenis
 - [x] Buat `tokens.css` dari `STYLE.md`
-- [ ] Buat `home.json` + tipe TypeScript sesuai PRD
+- [x] Buat `home.json` + tipe TypeScript sesuai PRD
 - [ ] Konfigurasi Draco/KTX2 loader, tampilkan `room.glb` dengan HDRI
 
 ## Fase 3 — Loader dan "Scroll to open"
@@ -102,3 +102,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 2] Vite 8 + React 19 + TypeScript strict, ESLint dan Prettier; npm run build lolos.
 - [Fase 2] three, @react-three/fiber, drei, gsap, lenis terpasang (hanya yang diimpor masuk bundle).
 - [Fase 2] Token warna, font, ukuran di src/styles/tokens.css; tambahan --accent-strong demi kontras AA; font Google dicek (OFL).
+- [Fase 2] Tipe di src/data/types.ts; src/data/content.ts memeriksa bentuk home.json saat kompilasi.
