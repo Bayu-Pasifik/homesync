@@ -6,6 +6,7 @@ Lisensi Poly Haven diperiksa 2026-11-29: semua aset CC0, bebas dipakai komersial
 
 | Aset | Jenis | Sumber / tautan | Lisensi | Perlu kredit? | Dipakai di | Status |
 |---|---|---|---|---|---|---|
+| Draco decoder (dari paket three) | Pustaka | https://github.com/google/draco | Apache 2.0 | Tidak | `public/draco/` | Dicek |
 | Manrope, Inter, JetBrains Mono | Font | https://fonts.google.com | SIL OFL 1.1 | Tidak | Judul, isi, angka | Dicek |
 | `lebombo` | HDRI 1k | https://polyhaven.com/a/lebombo | CC0 | Tidak | Pencahayaan (`public/hdri/`) | Dicek |
 | `wood_floor` | Texture PBR 1K | https://polyhaven.com/a/wood_floor | CC0 | Tidak | Lantai | Dicek |

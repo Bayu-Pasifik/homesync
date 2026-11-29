@@ -16,9 +16,9 @@ from lib import BLEND_PATH, ROOT  # noqa: E402
 from preview import use_gpu  # noqa: E402
 from uv_atlas import unwrap  # noqa: E402
 
-# Foliage and self-lit objects keep image based lighting only.
+# Foliage, self-lit and finely slatted objects keep image based lighting only.
 SKIP = ("plant", "calathea", "anthurium", "decor_pot", "window_view", "window_glass",
-        "tv_screen", "porch_lamp")
+        "tv_screen", "porch_lamp", "tv_cabinet", "sideboard")  # fine slats bleed
 OUT = ROOT / "public" / "textures" / "lightmap.webp"
 META = ROOT / "src" / "data" / "lightmap.json"
 

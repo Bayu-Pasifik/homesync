@@ -1,9 +1,18 @@
+import { lazy, Suspense } from 'react';
 import { content } from './data/content';
+import './styles/layout.css';
+
+const Scene = lazy(() => import('./three/Scene'));
 
 export function App() {
   return (
     <main>
-      <h1>{content.site.brand}</h1>
+      <h1 className="visually-hidden">{content.site.brand}</h1>
+      <div className="stage">
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
+      </div>
     </main>
   );
 }
