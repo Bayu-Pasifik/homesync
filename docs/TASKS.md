@@ -19,7 +19,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
 ## Fase 1b — Kepadatan dan cahaya
-- [ ] Isi tiga lapisan kedalaman (depan, tengah, belakang) sesuai `STYLE.md` 7b
+- [x] Isi tiga lapisan kedalaman (depan, tengah, belakang) sesuai `STYLE.md` 7b
 - [ ] Atur cahaya jendela, HDRI, exposure, tone mapping
 - [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang dan terisi
 - [ ] Cek ukuran dan uji cepat di HP
@@ -98,3 +98,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 1] Lightmap 2K (public/textures/lightmap.webp, intensitas di src/data/lightmap.json) untuk 32 objek; GLB Draco total 3,75 MB. Alur: build.py, bake.py, export.py.
 - [Fase 1] Review render Cycles (entry, wide, sofa, window, back): realistis ya (PBR, bayangan lembut); terang ya; anggaran ya (82.746 segitiga < 120.000; GLB 3,75 MB < 8 MB). Tidak kosong: BELUM, dinding kiri dan depan masih polos, diperbaiki di Fase 1b.
 - [Fase 1] Perintah, prompt, dan catatan teknis Blender di docs/BLENDER_PROMPTS.md. Fase 1 selesai.
+- [Fase 1b] Tiga lapisan terisi (tanaman, buku, vas, lukisan buatan sendiri, jam, sideboard, gantungan mantel, lampu gantung); 106.954 segitiga, GLB 4,74 MB.
