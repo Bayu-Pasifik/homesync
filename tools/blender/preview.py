@@ -15,6 +15,7 @@ SHOTS = {
     "sofa": ((1.9, -1.7, 1.55), (-2.4, 0.9, 0.75), 24),
     "window": ((-2.2, -1.6, 1.55), (2.8, 1.0, 0.95), 24),
     "back": ((2.2, 2.0, 1.7), (-1.4, -2.6, 1.0), 22),
+    "lock": ((-0.35, -3.62, 1.3), (-0.86, -3.07, 1.08), 40),
 }
 
 
@@ -44,14 +45,16 @@ def main():
     camera = bpy.data.objects.new("review_cam", bpy.data.cameras.new("review_cam"))
     scene.collection.objects.link(camera)
     scene.camera = camera
-    for name in args[1:] or SHOTS:
+    for shot in args[1:] or SHOTS:
+        name, _, frame = shot.partition("@")
+        scene.frame_set(int(frame or 0))
         position, target, lens = SHOTS[name]
         camera.location = position
         camera.rotation_euler = (Vector(target) - Vector(position)).to_track_quat("-Z", "Y").to_euler()
         camera.data.lens = lens
-        scene.render.filepath = str(out / f"{name}.png")
+        scene.render.filepath = str(out / f"{shot}.png")
         bpy.ops.render.render(write_still=True)
-        print("rendered", name)
+        print("rendered", shot)
 
 
 main()

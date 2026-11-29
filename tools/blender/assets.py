@@ -40,6 +40,7 @@ def _load(model, tris, texture, pick):
         if name in bpy.data.objects:
             bpy.data.objects.remove(bpy.data.objects[name])
     _decimate(base, tris)
+    base.data.validate()
     for slot in base.material_slots:
         for node in slot.material.node_tree.nodes:
             img = getattr(node, "image", None)
