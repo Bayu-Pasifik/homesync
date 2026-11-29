@@ -1,0 +1,33 @@
+import { content } from '../data/content';
+import type { DeviceId, Range } from '../data/types';
+import { clamp01 } from './math';
+
+export type SectionId = 'intro' | DeviceId | 'energy' | 'summary' | 'cta';
+
+export interface TourSection {
+  id: SectionId;
+  title: string;
+  range: Range;
+}
+
+export const SECTIONS: TourSection[] = [
+  { id: 'intro', ...content.intro },
+  ...content.devices,
+  { id: 'energy', ...content.energy },
+  { id: 'summary', ...content.summary },
+  { id: 'cta', ...content.cta },
+];
+
+/** Index of the section that owns this progress value. */
+export function sectionAt(progress: number) {
+  const index = SECTIONS.findIndex((section) => progress < section.range[1]);
+  return index === -1 ? SECTIONS.length - 1 : index;
+}
+
+/** Progress inside one section, clamped to 0..1. */
+export function localProgress(id: SectionId, progress: number) {
+  const section = SECTIONS.find((item) => item.id === id);
+  if (!section) return 0;
+  const [from, to] = section.range;
+  return clamp01((progress - from) / (to - from));
+}

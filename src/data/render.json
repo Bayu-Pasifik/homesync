@@ -1,5 +1,6 @@
 {
-  "exposure": 1.1,
+  "exposure": 1.05,
+  "porchExposure": 0.82,
   "environmentIntensity": 0.9,
   "lightmapBoost": 0.78,
   "bakedSpecularIntensity": 0.35,

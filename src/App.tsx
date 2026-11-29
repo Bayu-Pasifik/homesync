@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Loader } from './components/Loader';
 import { ScrollHint } from './components/ScrollHint';
 import { content } from './data/content';
+import { useOpening } from './hooks/useOpening';
 import { useScrollLock } from './hooks/useScrollLock';
 import { experience } from './state/experience';
 import './styles/layout.css';
@@ -12,6 +13,7 @@ const Scene = lazy(() => import('./three/Scene'));
 export function App() {
   const phase = experience.use((s) => s.phase);
   useScrollLock();
+  useOpening();
 
   return (
     <main data-phase={phase}>
