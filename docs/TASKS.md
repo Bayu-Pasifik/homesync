@@ -10,7 +10,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
 
 ## Fase 1 — Prototype ruangan dan pintu (M1)
-- [ ] Cari/siapkan aset (HDRI terang, texture kayu/plester/kain) dan catat di `docs/ASSETS.md`
+- [x] Cari/siapkan aset (HDRI terang, texture kayu/plester/kain) dan catat di `docs/ASSETS.md`
 - [ ] Bangun `room_shell` (dinding, lantai, jendela, pintu depan) dengan material PBR
 - [ ] Tambahkan furnitur inti: sofa, meja kopi, karpet, rak TV, tanaman
 - [ ] Buat `dev_lock_01` + animasi `lock_unlock` dan `door_open`
@@ -91,3 +91,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 0] Teks placeholder 7 perangkat dan 3 paket di src/data/home.json; harga dan nomor WhatsApp masih contoh.
 - [Fase 0] Referensi gaya di docs/REFERENCES.md; HDRI pilihan: lebombo.
 - [Fase 0] Blender 5.3.0 + MCP diuji (buat bola ber-material, screenshot viewport) dan ekspor GLB Draco headless. Jalankan tools/blender/start_mcp.py untuk menyambungkan MCP.
+- [Fase 1] Aset CC0 Poly Haven (HDRI, 5 texture, 23 model) diunduh lewat tools/assets/fetch.mjs, lisensi dicatat di docs/ASSETS.md.
