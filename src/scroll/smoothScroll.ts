@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { prefersReducedMotion } from '../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +21,7 @@ export function setScrollLocked(value: boolean) {
 
 /** Starts Lenis on the GSAP ticker so both read the same scroll position. */
 export function startSmoothScroll() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = prefersReducedMotion();
   window.history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
   lenis = new Lenis({ smoothWheel: !reduced });

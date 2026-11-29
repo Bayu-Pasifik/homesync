@@ -42,7 +42,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Satu pin utama + master timeline GSAP (scrub) + Lenis
 - [x] `CameraRig` di jalur kurva, titik kamera dicek agar tidak menembus furnitur
 - [x] `DevicePanel` + `LeaderLine` dari `home.json`
-- [ ] Animasi perangkat dihubungkan ke rentang scroll (maju dan mundur)
+- [x] Animasi perangkat dihubungkan ke rentang scroll (maju dan mundur)
 - [ ] Progress rail + lompat ke perangkat
 - [ ] Jeda ringan antar perangkat (angka naik / fakta singkat)
 
@@ -115,3 +115,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 4] Panel perangkat dari home.json + garis penunjuk ke node perangkat; kamera menggeser bingkai agar perangkat tidak tertutup panel.
 - [Fase 5] Lampu, sensor gerak, termostat + AC, CCTV, speaker, robot penyedot + dock, hub dibuat lewat skrip; pintu dipisah ke entry.glb agar dimuat lebih dulu. 114.994 segitiga, GLB 4,76 MB.
 - [Fase 5] Clip lamp_on_01, cctv_pan_loop, thermostat_dial, speaker_pulse_loop, vacuum_loop, curtain_open diverifikasi di GLB (inspect-glb.mjs).
+- [Fase 4] lamp_on_01, thermostat_dial, curtain_open, lock_unlock, door_open di-scrub scroll (maju dan mundur, diuji di browser); CCTV, speaker, robot berputar sebagai ambient.

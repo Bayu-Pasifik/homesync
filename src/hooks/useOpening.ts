@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { useEffect } from 'react';
 import { experience, goTo } from '../state/experience';
 import { motion } from '../state/motion';
+import { prefersReducedMotion } from './useReducedMotion';
 
 /** Unlock 0.5 s, door swing 1.2 s, then walk in while the house lights up. */
 export function useOpening() {
@@ -9,7 +10,7 @@ export function useOpening() {
 
   useEffect(() => {
     if (phase !== 'opening') return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = prefersReducedMotion();
     const timeline = gsap
       .timeline({ onComplete: () => goTo('exploring') })
       .to(motion, { unlock: 1, duration: 0.5, ease: 'power2.inOut' }, 0)
