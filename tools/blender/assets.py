@@ -5,6 +5,7 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+from debrand import erase_logos
 from lib import DOWNLOADS, collection, recolor, triangles
 
 _cache = {}
@@ -39,6 +40,7 @@ def _load(model, tris, texture, pick):
     for name in leftovers:
         if name in bpy.data.objects:
             bpy.data.objects.remove(bpy.data.objects[name])
+    erase_logos(model, base)
     _decimate(base, tris)
     base.data.validate()
     for slot in base.material_slots:

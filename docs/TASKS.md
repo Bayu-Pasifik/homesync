@@ -67,7 +67,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [ ] Ganti teks, paket, harga, dan kontak asli
 - [x] Lengkapi `docs/ASSETS.md`: semua aset punya sumber dan lisensi
 - [x] Halaman/section "Kredit" bila ada lisensi yang mewajibkan
-- [ ] Hapus logo dan merek dagang dari perangkat
+- [x] Hapus logo dan merek dagang dari perangkat
 - [ ] Meta SEO, Open Graph, favicon
 
 ## Fase 7 — Deploy (M4)
@@ -130,3 +130,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 6] Lighthouse mobile (belum lolos): Accessibility 100, Best Practices 96, Performance 43 (target 70). Awal 29. LCP 36 s menjadi 5,0 s, TBT 8,0 s menjadi 2,5 s setelah render berhenti saat diam, warm up texture/shader, shell loader statis, font non-blocking, HDRI 512 px. Tanpa simulasi jaringan lambat, di PC uji: FCP 0,34 s, LCP 0,52 s.
 - [Fase 6b] docs/ASSETS.md lengkap: semua aset luar punya sumber dan lisensi; dua aset tak terpakai dibuang.
 - [Fase 6b] Tidak ada lisensi yang mewajibkan kredit tampil; catatan lisensi pustaka ikut build sebagai licenses.txt.
+- [Fase 6b] Merek pada tekstur jam dan laptop dihapus saat build (tools/blender/debrand.py), diperiksa lewat render dekat; perangkat buatan sendiri tanpa logo.
