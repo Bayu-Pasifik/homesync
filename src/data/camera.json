@@ -6,7 +6,7 @@
   "sections": {
     "intro": { "position": [-1.15, 1.7, 2.15], "target": [0.2, 0.95, -1.8], "fov": 64 },
     "lamp": { "position": [-0.85, 1.5, -0.1], "target": [-3.0, 1.2, -1.85], "fov": 52 },
-    "motion": { "position": [-0.7, 1.75, -0.7], "target": [-3.4, 1.55, 1.7], "fov": 58 },
+    "motion": { "position": [-0.45, 2.0, -0.75], "target": [-3.0, 0.95, 1.55], "fov": 60 },
     "thermostat": { "position": [-1.15, 1.55, -0.65], "target": [-2.1, 1.75, -2.95], "fov": 54 },
     "cctv": { "position": [0.7, 1.55, 0.35], "target": [2.65, 2.05, -2.6], "fov": 56 },
     "lock": { "position": [-0.35, 1.4, 1.55], "target": [-0.9, 1.12, 3.0], "fov": 48 },

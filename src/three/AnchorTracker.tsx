@@ -7,7 +7,10 @@ import { SECTIONS } from '../timeline/sections';
 
 const point = new Vector3();
 const box = new Box3();
-const nodeNames = new Map<string, string>(content.devices.map((d) => [d.id, d.node]));
+/** Tall devices point at their recognisable part instead of the whole body. */
+const nodeNames = new Map<string, string>(
+  content.devices.map((d) => [d.id, d.id === 'lamp' ? 'dev_lamp_head' : d.node]),
+);
 
 /** Projects the active device onto the screen for the leader line. */
 export function AnchorTracker() {

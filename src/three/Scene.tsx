@@ -8,6 +8,7 @@ import { AnchorTracker } from './AnchorTracker';
 import { CameraRig } from './CameraRig';
 import { Devices } from './Devices';
 import { Entry } from './devices/Entry';
+import { Effects } from './effects/Effects';
 import { LoadProgress, SceneReady } from './LoadBridge';
 import { RoomModel } from './RoomModel';
 
@@ -30,6 +31,7 @@ export default function Scene() {
       {/* A separate boundary, so these never hold back the loader. */}
       <Suspense fallback={null}>
         <Devices />
+        <Effects />
       </Suspense>
       <AnchorTracker />
     </Canvas>
