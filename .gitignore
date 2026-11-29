@@ -10,3 +10,4 @@ dist/
 .playwright-mcp/
 assets-src/downloads/
 __pycache__/
+assets-src/*.blend
