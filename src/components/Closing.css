@@ -1,0 +1,89 @@
+.closing {
+  position: absolute;
+  z-index: 10;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  display: grid;
+  gap: 12px;
+  max-height: calc(100% - 96px);
+  margin: 0 auto;
+  padding: 18px;
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--paper-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.closing.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-in),
+    transform 0.65s var(--ease-pop);
+}
+
+.closing h2 {
+  font-size: var(--text-lg);
+}
+
+.closing__text,
+.closing__detail {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.closing__detail {
+  display: none;
+}
+
+.closing__note {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+/* Dark text keeps 4.5:1 contrast on WhatsApp green. */
+.button.button--whatsapp {
+  background: var(--whatsapp);
+  color: var(--ink);
+}
+
+@media (max-width: 799px) {
+  .closing__detail {
+    display: block;
+  }
+}
+
+@media (min-width: 800px) {
+  .closing {
+    bottom: 32px;
+    padding: 24px 28px;
+  }
+
+  .closing h2 {
+    font-size: var(--text-xl);
+  }
+
+  .closing--summary {
+    width: min(760px, calc(100% - 180px));
+  }
+
+  .closing--cta {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: var(--pad-x);
+    width: min(400px, 36vw);
+    translate: 0 -50%;
+  }
+}

@@ -51,7 +51,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Animasi: `lamp_on_*`, `cctv_pan_loop`, `thermostat_dial`, `speaker_pulse_loop`, `vacuum_loop`, `curtain_open`
 - [x] Efek cahaya (emissive/intensity) dikontrol di kode, bukan di Blender
 - [x] Interface `DataSource` + simulator, `EnergyHud` dengan label "Data simulasi"
-- [ ] Ringkasan (semua perangkat menyala), paket, CTA WhatsApp
+- [x] Ringkasan (semua perangkat menyala), paket, CTA WhatsApp
 - [ ] Muat aset bertahap (ruangan inti dulu, detail menyusul)
 
 ## Fase 6 — Mobile dan performa (M3)
@@ -120,3 +120,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 4] Di antara perangkat muncul hitungan naik dan satu fakta singkat. Fase 4 selesai.
 - [Fase 5] Lampu (ramp + ganti suasana), area deteksi, aliran udara dingin, kerucut kamera, gelombang suara, jejak robot, dan debu (maks 40/15) dikontrol di kode; diperiksa di browser.
 - [Fase 5] DataSource + simulator ber-seed (update 1x/detik) di src/sim/, metrik di panel, EnergyHud dengan grafik daya, notifikasi kamera, chip "Data simulasi" selalu tampil.
+- [Fase 5] Ringkasan dengan semua perangkat aktif, pilihan paket, dan tombol WhatsApp berpesan terisi; CTA penutup di luar pintu. Nomor dan harga masih contoh.

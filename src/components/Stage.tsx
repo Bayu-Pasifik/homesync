@@ -1,9 +1,11 @@
 import { lazy, Suspense, useRef } from 'react';
 import { useTour } from '../hooks/useTour';
 import { CameraToast } from './CameraToast';
+import { CTA } from './CTA';
 import { DevicePanel } from './DevicePanel';
 import { EnergyHud } from './EnergyHud';
 import { SimBadge } from './SimBadge';
+import { Summary } from './Summary';
 import { FactBreak } from './FactBreak';
 import { ProgressRail } from './ProgressRail';
 
@@ -27,6 +29,8 @@ export function Stage() {
         <FactBreak />
         <EnergyHud />
         <CameraToast />
+        <Summary />
+        <CTA />
         <SimBadge />
         <ProgressRail />
       </div>
