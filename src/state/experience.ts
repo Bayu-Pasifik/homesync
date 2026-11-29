@@ -2,6 +2,15 @@ import { createStore } from './store';
 
 export type Phase = 'loading' | 'ready' | 'opening' | 'exploring' | 'summary';
 
+/** Allowed moves; the door can only be opened once, scrolling swaps the last two. */
+const TRANSITIONS: Record<Phase, readonly Phase[]> = {
+  loading: ['ready'],
+  ready: ['opening'],
+  opening: ['exploring'],
+  exploring: ['summary'],
+  summary: ['exploring'],
+};
+
 export const experience = createStore({
   phase: 'loading' as Phase,
   /** Percentage reported by the three.js loading manager. */
@@ -9,3 +18,9 @@ export const experience = createStore({
   /** True once the core scene has rendered its first frames. */
   sceneReady: false,
 });
+
+export function goTo(phase: Phase) {
+  if (TRANSITIONS[experience.get().phase].includes(phase)) experience.set({ phase });
+}
+
+export const isTouring = (phase: Phase) => phase === 'exploring' || phase === 'summary';

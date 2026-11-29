@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { content } from '../data/content';
 import { useLoadingPercent } from '../hooks/useLoadingPercent';
-import { experience } from '../state/experience';
+import { experience, goTo } from '../state/experience';
 import './Loader.css';
 
 /** Positions measured by tools/blender/render_loader.py, in percent of the image. */
@@ -18,7 +18,7 @@ export function Loader() {
 
   useEffect(() => {
     if (percent < 100) return;
-    const timer = setTimeout(() => experience.set({ phase: 'ready' }), HOLD_FULL);
+    const timer = setTimeout(() => goTo('ready'), HOLD_FULL);
     return () => clearTimeout(timer);
   }, [percent]);
 

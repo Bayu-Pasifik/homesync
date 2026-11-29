@@ -34,7 +34,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 3 — Loader dan "Scroll to open"
 - [x] Loader smart lock dengan `useProgress` (ring progress, LED, min 1,2 detik)
 - [x] Transisi loader ke scene (match cut)
-- [ ] State machine: loading -> ready -> opening -> exploring -> summary
+- [x] State machine: loading -> ready -> opening -> exploring -> summary
 - [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
 - [ ] Mainkan `lock_unlock` + `door_open`, kamera masuk, buka kunci scroll
 
@@ -107,3 +107,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 1b] Cahaya jendela di Blender (matahari + area light) di-bake; di web: ACES exposure 1,1, intensitas di src/data/render.json. Terang tanpa area hitam (screenshot browser).
 - [Fase 3] Loader smart lock (render model asli) + ring progress dari useProgress, LED berkedip lalu solid, minimal 1,2 detik; diperiksa di browser.
 - [Fase 3] Match cut: kamera mulai di close-up kunci lalu mundur ke teras saat loader membesar dan memudar (src/data/camera.json, CameraRig).
+- [Fase 3] Mesin keadaan loading, ready, opening, exploring, summary dengan transisi dijaga di src/state/experience.ts.
