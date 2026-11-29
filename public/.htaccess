@@ -1,0 +1,48 @@
+# HomeSync: static hosting (Apache or LiteSpeed). Every block is skipped if the module is missing.
+
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType application/wasm .wasm
+  AddType image/webp .webp
+  AddType image/ktx2 .ktx2
+  AddType image/svg+xml .svg
+  AddType application/octet-stream .hdr
+  AddCharset utf-8 .html .js .css .json .txt .svg
+</IfModule>
+
+# Brotli where available, gzip otherwise. WebP images are already compressed.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml application/wasm model/gltf-binary application/octet-stream
+</IfModule>
+<IfModule mod_deflate.c>
+  <IfModule !mod_brotli.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml application/wasm model/gltf-binary application/octet-stream
+  </IfModule>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Models, textures and decoders keep their file names, so cache them for one week only.
+  <FilesMatch "\.(glb|ktx2|webp|jpg|hdr|wasm|svg|js|css)$">
+    ExpiresDefault "access plus 7 days"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt)$">
+    ExpiresDefault "access plus 0 seconds"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(glb|ktx2|webp|jpg|hdr|wasm|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Vite adds a content hash to bundle names, so these never change.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+Options -Indexes

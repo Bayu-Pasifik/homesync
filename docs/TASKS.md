@@ -72,7 +72,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 7 — Deploy (M4)
 - [x] `vite.config.ts` dengan `base: './'`
-- [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
+- [x] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
 - [ ] `npm run build`, upload isi `dist/` ke shared hosting
 - [ ] Uji di domain asli (desktop + HP)
 - [ ] README singkat: cara ganti konten, model, dan sumber data
@@ -133,3 +133,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 6b] Merek pada tekstur jam dan laptop dihapus saat build (tools/blender/debrand.py), diperiksa lewat render dekat; perangkat buatan sendiri tanpa logo.
 - [Fase 6b] Judul, deskripsi, Open Graph (public/images/og.jpg), favicon, robots.txt; teks dari home.json. Isi site.url dengan domain asli agar pratinjau tautan tampil.
 - [Fase 7] base './' aktif; aset dimuat dengan path relatif.
+- [Fase 7] public/.htaccess (brotli/gzip, cache, MIME .glb) ikut ke dist/. Belum diuji di server Apache.
