@@ -55,7 +55,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Muat aset bertahap (ruangan inti dulu, detail menyusul)
 
 ## Fase 6 — Mobile dan performa (M3)
-- [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan real-time mati, partikel dikurangi
+- [x] `useIsMobile` + fallback: pixel ratio 1.5, bayangan real-time mati, partikel dikurangi
 - [ ] Texture dikompres (WebP/KTX2), total GLB di bawah 8 MB
 - [ ] Uji scroll lock dan pin di Android dan iOS Safari
 - [ ] Fallback tanpa WebGL (galeri 2D bergulir)
@@ -123,3 +123,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 5] Ringkasan dengan semua perangkat aktif, pilihan paket, dan tombol WhatsApp berpesan terisi; CTA penutup di luar pintu. Nomor dan harga masih contoh.
 - [Fase 5] Loader hanya menunggu ruangan, pintu, lightmap, HDRI; devices.glb dimuat di latar (diuji: ditahan 9 detik, status ready tercapai dalam 2,1 detik). Fase 5 selesai.
 - [Fase 1b] Screenshot browser 1280x720 di scroll 0, 0.25, 0.5, 0.75, 1: realistis ya, terang ya, objek utama terbaca ya. Terisi: tampilan smart lock tadinya polos, ditambah lukisan, rak kunci, dan bangku. 118.401 segitiga, GLB 4,80 MB.
+- [Fase 6] Di HP pixel ratio maks 1,5, partikel 15, tanpa bayangan real-time. Diuji di emulasi 390x844 (bukan perangkat fisik); semua target sentuh minimal 44 px.
