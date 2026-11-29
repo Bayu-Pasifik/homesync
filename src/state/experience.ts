@@ -17,6 +17,8 @@ export const experience = createStore({
   assetProgress: 0,
   /** True once the core scene has rendered its first frames. */
   sceneReady: false,
+  /** Index into SECTIONS of the part of the tour on screen. */
+  section: 0,
 });
 
 export function goTo(phase: Phase) {

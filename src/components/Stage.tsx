@@ -1,0 +1,23 @@
+import { lazy, Suspense, useRef } from 'react';
+import { useTour } from '../hooks/useTour';
+
+const Scene = lazy(() => import('../three/Scene'));
+
+/** The pinned full screen stage: 3D scene with the floating interface on top. */
+export function Stage() {
+  const stage = useRef<HTMLDivElement>(null);
+  useTour(stage);
+
+  return (
+    // The wrapper stays put in React's tree while ScrollTrigger re-parents the stage.
+    <div className="tour">
+      <div className="stage" ref={stage}>
+        <div className="stage__scene" aria-hidden="true">
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
+        </div>
+      </div>
+    </div>
+  );
+}

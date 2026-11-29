@@ -1,4 +1,12 @@
 .stage {
-  position: fixed;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage__scene {
+  position: absolute;
   inset: 0;
 }
