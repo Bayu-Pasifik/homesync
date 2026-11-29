@@ -1,24 +1,19 @@
-import 'lenis/dist/lenis.css';
-import { Loader } from './components/Loader';
-import { ScrollHint } from './components/ScrollHint';
-import { Stage } from './components/Stage';
-import { content } from './data/content';
-import { useOpening } from './hooks/useOpening';
-import { useScrollLock } from './hooks/useScrollLock';
+import { lazy, Suspense, useState } from 'react';
+import { Experience } from './components/Experience';
 import { experience } from './state/experience';
+import { canRender3D } from './utils/webgl';
 import './styles/layout.css';
 
-export function App() {
-  const phase = experience.use((s) => s.phase);
-  useScrollLock();
-  useOpening();
+const Gallery = lazy(() => import('./components/Gallery'));
 
+export function App() {
+  const [supported] = useState(canRender3D);
+  const failed = experience.use((s) => s.failed);
+
+  if (supported && !failed) return <Experience />;
   return (
-    <main data-phase={phase}>
-      <h1 className="visually-hidden">{content.site.brand}</h1>
-      <Loader />
-      <ScrollHint />
-      <Stage />
-    </main>
+    <Suspense fallback={null}>
+      <Gallery />
+    </Suspense>
   );
 }

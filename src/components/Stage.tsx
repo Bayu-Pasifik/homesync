@@ -8,6 +8,7 @@ import { SimBadge } from './SimBadge';
 import { Summary } from './Summary';
 import { FactBreak } from './FactBreak';
 import { ProgressRail } from './ProgressRail';
+import { SceneBoundary } from './SceneBoundary';
 
 const Scene = lazy(() => import('../three/Scene'));
 
@@ -21,9 +22,11 @@ export function Stage() {
     <div className="tour">
       <div className="stage" ref={stage}>
         <div className="stage__scene" aria-hidden="true">
-          <Suspense fallback={null}>
-            <Scene />
-          </Suspense>
+          <SceneBoundary>
+            <Suspense fallback={null}>
+              <Scene />
+            </Suspense>
+          </SceneBoundary>
         </div>
         <DevicePanel />
         <FactBreak />

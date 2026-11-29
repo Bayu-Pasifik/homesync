@@ -35,6 +35,7 @@ export function startSmoothScroll() {
     gsap.ticker.remove(tick);
     lenis?.destroy();
     lenis = null;
+    document.documentElement.classList.remove('is-locked');
   };
 }
 

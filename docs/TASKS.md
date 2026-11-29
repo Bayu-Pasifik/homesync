@@ -58,7 +58,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `useIsMobile` + fallback: pixel ratio 1.5, bayangan real-time mati, partikel dikurangi
 - [x] Texture dikompres (WebP/KTX2), total GLB di bawah 8 MB
 - [ ] Uji scroll lock dan pin di Android dan iOS Safari
-- [ ] Fallback tanpa WebGL (galeri 2D bergulir)
+- [x] Fallback tanpa WebGL (galeri 2D bergulir)
 - [ ] Hormati `prefers-reduced-motion`
 - [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
 - [ ] Review kecerahan dan kepadatan di HP dengan kecerahan layar rendah
@@ -125,3 +125,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 1b] Screenshot browser 1280x720 di scroll 0, 0.25, 0.5, 0.75, 1: realistis ya, terang ya, objek utama terbaca ya. Terisi: tampilan smart lock tadinya polos, ditambah lukisan, rak kunci, dan bangku. 118.401 segitiga, GLB 4,80 MB.
 - [Fase 6] Di HP pixel ratio maks 1,5, partikel 15, tanpa bayangan real-time. Diuji di emulasi 390x844 (bukan perangkat fisik); semua target sentuh minimal 44 px.
 - [Fase 6] Semua texture WebP 256-1024 px, total GLB 4,80 MB (batas 8 MB).
+- [Fase 6] Galeri 2D bergulir (gambar render, metrik, paket, CTA) saat WebGL2 tidak ada atau model gagal dimuat; bisa dilihat lewat ?2d. Kedua kasus diuji di browser.

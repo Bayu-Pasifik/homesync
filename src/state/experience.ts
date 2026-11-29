@@ -13,6 +13,8 @@ const TRANSITIONS: Record<Phase, readonly Phase[]> = {
 
 export const experience = createStore({
   phase: 'loading' as Phase,
+  /** The 3D scene could not be drawn. */
+  failed: false,
   /** Percentage reported by the three.js loading manager. */
   assetProgress: 0,
   /** True once the core scene has rendered its first frames. */

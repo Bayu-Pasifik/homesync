@@ -1,0 +1,103 @@
+.gallery {
+  display: grid;
+  gap: 28px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px var(--pad-x) 64px;
+}
+
+.gallery h1 {
+  font-size: var(--text-xl);
+}
+
+.gallery h2 {
+  font-size: var(--text-lg);
+}
+
+.gallery__block {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__notice {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.gallery__badge {
+  position: sticky;
+  z-index: 2;
+  top: 12px;
+  justify-self: start;
+  padding: 4px 12px;
+  border: 1px solid var(--amber);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.gallery__card {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery__copy {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+}
+
+.gallery__copy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__copy li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--mist);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* One column with every package detail, unlike the compact 3D overlay. */
+@media (max-width: 799px) {
+  .gallery .packages {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery .package__text,
+  .gallery .package__devices {
+    display: block;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery__card {
+      animation: gallery-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes gallery-rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(40px);
+  }
+}
