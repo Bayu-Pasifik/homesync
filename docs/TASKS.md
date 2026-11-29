@@ -15,7 +15,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Tambahkan furnitur inti: sofa, meja kopi, karpet, rak TV, tanaman
 - [x] Buat `dev_lock_01` + animasi `lock_unlock` dan `door_open`
 - [x] Bake AO/lightmap ruangan, export GLB + Draco
-- [ ] Review: realistis? terang? tidak kosong? di bawah anggaran?
+- [x] Review: realistis? terang? tidak kosong? di bawah anggaran?
 - [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
 ## Fase 1b — Kepadatan dan cahaya
@@ -96,3 +96,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 1] Sofa, meja kopi, karpet, rak TV, rak pajang, kursi, tirai, dan tanaman terpasang; ruangan sekitar 77 ribu segitiga.
 - [Fase 1] Pintu (dev_door) dan smart lock (dev_lock_01) dengan clip lock_unlock (0,5 s) dan door_open (1,2 s); clip diverifikasi di GLB hasil ekspor.
 - [Fase 1] Lightmap 2K (public/textures/lightmap.webp, intensitas di src/data/lightmap.json) untuk 32 objek; GLB Draco total 3,75 MB. Alur: build.py, bake.py, export.py.
+- [Fase 1] Review render Cycles (entry, wide, sofa, window, back): realistis ya (PBR, bayangan lembut); terang ya; anggaran ya (82.746 segitiga < 120.000; GLB 3,75 MB < 8 MB). Tidak kosong: BELUM, dinding kiri dan depan masih polos, diperbaiki di Fase 1b.
