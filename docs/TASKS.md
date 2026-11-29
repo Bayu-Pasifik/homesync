@@ -5,7 +5,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 0 — Persiapan
 - [x] Tentukan 7 perangkat final (lampu, sensor gerak, AC/termostat, CCTV, smart lock, speaker, robot penyedot)
 - [x] Tulis teks placeholder tiap perangkat + 3 paket (Basic, Plus, Premium)
-- [ ] Kumpulkan referensi gaya ruang tamu (terang, hangat, penuh detail)
+- [x] Kumpulkan referensi gaya ruang tamu (terang, hangat, penuh detail)
 - [ ] Siapkan Blender + Blender MCP, uji dengan objek sederhana
 - [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
 
@@ -89,3 +89,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 0] Repo git dibuat (branch main), CLAUDE.md di root, dokumen dipindah ke docs/, remote GitHub tersambung.
 - [Fase 0] 7 perangkat final dan nama node/clip ditetapkan di docs/DEVICES.md.
 - [Fase 0] Teks placeholder 7 perangkat dan 3 paket di src/data/home.json; harga dan nomor WhatsApp masih contoh.
+- [Fase 0] Referensi gaya di docs/REFERENCES.md; HDRI pilihan: lebombo.
