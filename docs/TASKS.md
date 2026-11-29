@@ -75,7 +75,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
 - [ ] `npm run build`, upload isi `dist/` ke shared hosting
 - [ ] Uji di domain asli (desktop + HP)
-- [ ] README singkat: cara ganti konten, model, dan sumber data
+- [x] README singkat: cara ganti konten, model, dan sumber data
 
 ## Backlog (opsional)
 - [ ] Pilihan paket yang mengganti perangkat menyala
@@ -134,3 +134,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [Fase 6b] Judul, deskripsi, Open Graph (public/images/og.jpg), favicon, robots.txt; teks dari home.json. Isi site.url dengan domain asli agar pratinjau tautan tampil.
 - [Fase 7] base './' aktif; aset dimuat dengan path relatif.
 - [Fase 7] public/.htaccess (brotli/gzip, cache, MIME .glb) ikut ke dist/. Belum diuji di server Apache.
+- [Fase 7] README: cara ganti konten, model, sumber data, dan deploy.
